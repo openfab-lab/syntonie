@@ -58,6 +58,20 @@ Un fichier complet pour l'étape choisie n'est pas un fichier incomplet. Ce
 qui abîme la confiance d'un nouveau venu, c'est un fichier qui nomme ce qui
 n'existe pas encore, ou qu'il faut corriger juste après.
 
+## Ce qui construit la confiance
+
+- **Positif** : l'agent n'atteint que ce que la personne lui donne. Il ne
+  peut pas écrire à la racine : poser `config.ttl` et `membres.ttl`, et
+  régler leurs droits, reste le geste du propriétaire. C'est la preuve que
+  le système tient sa promesse. (La tuile mom-home le fait seule, mais avec
+  le compte du propriétaire, pas avec un agent.)
+- **Négatif** : ces gestes sont nouveaux et ajoutent des étapes.
+- **Trop d'information au mauvais moment** : des fichiers pleins de
+  commentaires sur des cas futurs embrouillent. Le fichier reste court ; les
+  explications vivent dans `guide/` (FAQ, glossaire) et les README, où
+  l'agent les puise au bon moment. Plus tard, ce que le graphe (Oxigraph)
+  accumule devient cette base de connaissance.
+
 ## Questions pour le conseil
 
 - Un réseau peut-il se mettre en collectif librement, ou est-ce un service
@@ -77,4 +91,5 @@ faire seule avec un guide.
 | 2026-11-26 | Compte Syntonie, chemin court | page CSS | Nicolas | aucune édition à la main : le pod créé avec le WebID externe | non | oui, avec le how-to |
 | 2026-11-26 | Inbox, depuis You | backoffice | Nicolas | « Failed to fetch » : la carte sur `id.<domaine>` n'est pas modifiable par une app ; corrigé par `profile/about.ttl` (backoffice 0.3.2) | non | oui, depuis 0.3.2 |
 | 2026-11-28 | Agent OF_claude, « May act for you » | backoffice | Nicolas | aucune : `acl:delegates` écrit dans `about.ttl` | non | oui |
+| 2026-11-28 | Nouvel agent, « Choose folders » | backoffice | Nicolas | pod neuf : seul `inbox/` existe, rien à donner à l'agent ; il faut quitter le parcours, créer un dossier dans Pods, revenir (backoffice #31 : un dossier à l'agent dès sa création) | non | oui, mais détour |
 | 2026-11-28 | `config.ttl` + `membres.ttl` d'OpenFab | skill `collectif` | à faire | le skill cherche `ldp:inbox` et `acl:delegates` dans la carte seule, pas dans `about.ttl` (à vérifier en pratique) | | |
