@@ -72,11 +72,49 @@ n'existe pas encore, ou qu'il faut corriger juste après.
   l'agent les puise au bon moment. Plus tard, ce que le graphe (Oxigraph)
   accumule devient cette base de connaissance.
 
+## L'agent commun d'un collectif
+
+L'agent commun est celui à qui chaque membre donne la lecture du dossier
+qu'il partage. En changer plus tard oblige chaque membre à repartager :
+il se choisit avant le premier partage. Il est distinct de l'agent
+« opérateur » de la personne qui coordonne. Cette notion n'apparaît que du
+côté du collectif ; un membre n'a que son propre agent. C'est une
+partie de l'accompagnement des coordinateurs, candidate au service.
+
+## Le modèle visé (Nicolas, 2026-11-28)
+
+- Toute nouvelle personne membre d'OpenFab s'inscrit **légalement** chez
+  Syntonie (l'ASBL). Mais, côté Solid, elle rejoint par défaut le collectif
+  **OpenFab**, pas celui de Syntonie.
+- OpenFab est membre du collectif Syntonie : c'est la cascade. Aujourd'hui,
+  aucun membre de Syntonie ne vient d'ailleurs qu'OpenFab, sa porte
+  physique.
+- Le roster Solid de Syntonie n'est donc pas le registre légal des membres :
+  celui-ci reste chez la trésorerie (Zoho). La règle « membre de Syntonie
+  d'abord » est tenue par le parcours d'inscription, pas par une
+  vérification Solid.
+- Parcours d'inscription à éprouver (branche ouverte dans ce dépôt) :
+  `members.syntonie.be` (qui pourrait porter l'app « home » d'accueil, à
+  voir), avec le choix de la partie de Syntonie, ou un chemin
+  `register.openfab.be` qui oriente d'emblée vers OpenFab.
+- Plus tard, fermer la cascade : un `intern-agent` pour Syntonie ; les
+  membres partagent avec OpenFab, OpenFab construit des agrégats et les
+  partage avec Syntonie pour des rapports anonymisés. Puis OpenFab
+  s'inscrit sur Maps of Making et y gagne son `space.ttl`.
+- **Reporté, cas limite** : qui administre quoi entre Syntonie et OpenFab
+  (admin de l'un, de l'autre, des deux, ou un rôle aux droits plus fins),
+  et si accepter un collectif doit donner la lecture du roster à tous ses
+  agents. Trop d'inconnues pour l'instant.
+
 ## Questions pour le conseil
 
 - Un réseau peut-il se mettre en collectif librement, ou est-ce un service
   (payant) du fournisseur ?
 - Quelle place de stockage pour le compte d'un membre ?
+- Combien de connecteurs pour un membre ? Un WebID par agent veut dire un
+  connecteur par agent dans Claude : léger pour l'opérateur, lourd pour un
+  membre de trois collectifs. Pistes : un connecteur, plusieurs identités au
+  choix ; ou un seul agent par membre, accepté par chaque collectif.
 
 ## Journal
 
@@ -92,4 +130,14 @@ faire seule avec un guide.
 | 2026-11-26 | Inbox, depuis You | backoffice | Nicolas | « Failed to fetch » : la carte sur `id.<domaine>` n'est pas modifiable par une app ; corrigé par `profile/about.ttl` (backoffice 0.3.2) | non | oui, depuis 0.3.2 |
 | 2026-11-28 | Agent OF_claude, « May act for you » | backoffice | Nicolas | aucune : `acl:delegates` écrit dans `about.ttl` | non | oui |
 | 2026-11-28 | Nouvel agent, « Choose folders » | backoffice | Nicolas | pod neuf : seul `inbox/` existe, rien à donner à l'agent ; il faut quitter le parcours, créer un dossier dans Pods, revenir (backoffice #31 : un dossier à l'agent dès sa création) | non | oui, mais détour |
-| 2026-11-28 | `config.ttl` + `membres.ttl` d'OpenFab | skill `collectif` | à faire | le skill cherche `ldp:inbox` et `acl:delegates` dans la carte seule, pas dans `about.ttl` (à vérifier en pratique) | | |
+| 2026-11-28 | Constat de l'agent OF_claude | skill `collectif` | OF_claude | 1re réponse : demande l'adresse de `config.ttl` (le connecteur ne dit pas quel pod ; d'habitude, les instructions du projet Claude le disent) ; 2e, avec pod et WebID : bon constat, `about.ttl` suivi par `rdfs:seeAlso` (inbox et délégation vus), rien écrit, une seule étape proposée | non | oui |
+| 2026-11-28 | Brouillon de `config.ttl` | skill `collectif` | OF_claude | valide, moitié adhésion seule ; aucune question posée, mais la session était dans le projet Claude « makerspace-PR » (FAQ, réponses déjà faites) : titre et description tirés de ce contexte, en anglais. À refaire sans contexte : l'agent demande-t-il ? | non | oui, si l'agent demande d'abord |
+| 2026-11-28 | Déposer `config.ttl`, public | Pods | Nicolas | aucune ; les règles gardent Syntonie copropriétaire, plus lecture publique (vérifié sans compte : 200). L'agent ne peut pas vérifier « public » lui-même : il demande une fenêtre privée | non | oui |
+| 2026-11-28 | `members.ttl` (nouveau nom), « Only me », `sc:roster` modifié | Pods | Nicolas | gabarit à téléverser : on ne sait pas où le trouver → nouveau fichier + bloc à coller (backoffice #33). « Only me » = le compte connecté seul : Syntonie, copropriétaire, disparaît des règles. Hérité et « Only me » se ressemblent dans Pods. Syntonie remise à la main (lecture + écriture : elle émet les adhésions), et rien ne la propose dans « Named people » (backoffice #34) | non | oui, avec les règles attendues écrites |
+| 2026-11-28 | Demande de nicolas, acceptée | backoffice | Nicolas (deux comptes) | rien de cassé ; « Agents: none » lu comme un manque (backoffice #35) ; Syntonie gardée dans les règles du roster, nicolas et son agent en lecture. À 20+ membres et leurs agents, le résumé des accès devient illisible (backoffice #34) | non | oui |
+| 2026-11-28 | Moitié partage : `intern-agent`, `config.ttl` (`sc:Sharing`, `sc:agent`), lecture du roster et de `inbox/` | backoffice + Pods + règles techniques | Nicolas | choisir l'agent commun avant le premier partage ; `config.ttl` remplacé en entier (bloc à coller) ; `inbox/` demande l'éditeur de règles techniques (`acl:default`), le geste le plus technique | non | avec accompagnement |
+| 2026-11-28 | Partage d'un dossier par nicolas (`shared/openfab/`, suggéré) | backoffice | Nicolas | rien de cassé ; dossier créé sur un autre serveur (pod.nicolasdb.eu), `intern-agent` en lecture, l'agent de nicolas en écriture, annonce `as:Announce` arrivée dans `inbox/` d'OpenFab | non | oui |
+| 2026-11-28 | Syntonie en collectif (adhésion seule) : `config.ttl` + `members.ttl` | Pods | Nicolas | rien de cassé, deux fichiers et deux blocs à coller, environ 5 minutes une fois les frictions connues | non | oui, avec les blocs |
+| 2026-11-28 | nicolas retiré d'OpenFab, puis quitte de son côté | backoffice (deux comptes) | Nicolas | propre des deux côtés (roster, règles, profil, dossier partagé) ; deux messages restent dans `inbox/` d'OpenFab, personne ne les range | non | oui |
+| 2026-11-28 | Skill `collectif` v2.2, `creation.md` v1.2 : les leçons du jour (solid-css-overlay #65) | dépôt | Claude | — | — | — |
+| 2026-11-28 | OpenFab rejoint Syntonie, acceptée | backoffice | Nicolas | `org:memberOf` écrit dans `about.ttl` (carte statique) ; accepter donne la lecture du roster aux deux agents d'OpenFab, sans choix ; deux longues adresses écrasent la ligne (backoffice #35) | non | oui |
