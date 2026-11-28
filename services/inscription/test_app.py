@@ -124,6 +124,11 @@ class Flow(unittest.TestCase):
         self.assertIn("Paiement vu", body)
         self.assertNotIn("__TEST_MODE__", body)
 
+    def test_other_interests_split_on_commas(self):
+        f, err = app.clean(dict(FICHE, interests=["other"], interests_other="textile ; vitrail,, Textile , "), False)
+        self.assertIsNone(err)
+        self.assertEqual(f["interests_other"], "textile, vitrail")
+
     def test_poster_page_served(self):
         with urllib.request.urlopen(BASE + "/affiche") as res:
             body = res.read().decode()

@@ -122,6 +122,13 @@ def clean(data, need_payment):
     out["interests"] = [k for k in INTERESTS if k in picked]
     if "other" not in out["interests"]:
         out["interests_other"] = ""
+    else:  # « Autre » : plusieurs réponses séparées par des virgules, doublons retirés
+        seen = {}
+        for part in re.split(r"[,;]", out["interests_other"]):
+            part = part.strip()
+            if part and part.lower() not in seen:
+                seen[part.lower()] = part
+        out["interests_other"] = ", ".join(seen.values())
     out["lang"] = data.get("lang") if data.get("lang") in ("fr", "nl", "en") else "fr"
     out["is_minor"] = data.get("is_minor") is True
     out["guardian_accepted"] = data.get("guardian_accepted") is True
