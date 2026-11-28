@@ -81,6 +81,31 @@ il se choisit avant le premier partage. Il est distinct de l'agent
 côté du collectif ; un membre n'a que son propre agent. C'est une
 partie de l'accompagnement des coordinateurs, candidate au service.
 
+## Le modèle visé (Nicolas, 2026-11-28)
+
+- Toute nouvelle personne membre d'OpenFab s'inscrit **légalement** chez
+  Syntonie (l'ASBL). Mais, côté Solid, elle rejoint par défaut le collectif
+  **OpenFab**, pas celui de Syntonie.
+- OpenFab est membre du collectif Syntonie : c'est la cascade. Aujourd'hui,
+  aucun membre de Syntonie ne vient d'ailleurs qu'OpenFab, sa porte
+  physique.
+- Le roster Solid de Syntonie n'est donc pas le registre légal des membres :
+  celui-ci reste chez la trésorerie (Zoho). La règle « membre de Syntonie
+  d'abord » est tenue par le parcours d'inscription, pas par une
+  vérification Solid.
+- Parcours d'inscription à éprouver (branche ouverte dans ce dépôt) :
+  `members.syntonie.be` (qui pourrait porter l'app « home » d'accueil, à
+  voir), avec le choix de la partie de Syntonie, ou un chemin
+  `register.openfab.be` qui oriente d'emblée vers OpenFab.
+- Plus tard, fermer la cascade : un `intern-agent` pour Syntonie ; les
+  membres partagent avec OpenFab, OpenFab construit des agrégats et les
+  partage avec Syntonie pour des rapports anonymisés. Puis OpenFab
+  s'inscrit sur Maps of Making et y gagne son `space.ttl`.
+- **Reporté, cas limite** : qui administre quoi entre Syntonie et OpenFab
+  (admin de l'un, de l'autre, des deux, ou un rôle aux droits plus fins),
+  et si accepter un collectif doit donner la lecture du roster à tous ses
+  agents. Trop d'inconnues pour l'instant.
+
 ## Questions pour le conseil
 
 - Un réseau peut-il se mettre en collectif librement, ou est-ce un service
@@ -114,4 +139,5 @@ faire seule avec un guide.
 | 2026-11-28 | Partage d'un dossier par nicolas (`shared/openfab/`, suggéré) | backoffice | Nicolas | rien de cassé ; dossier créé sur un autre serveur (pod.nicolasdb.eu), `intern-agent` en lecture, l'agent de nicolas en écriture, annonce `as:Announce` arrivée dans `inbox/` d'OpenFab | non | oui |
 | 2026-11-28 | Syntonie en collectif (adhésion seule) : `config.ttl` + `members.ttl` | Pods | Nicolas | rien de cassé, deux fichiers et deux blocs à coller, environ 5 minutes une fois les frictions connues | non | oui, avec les blocs |
 | 2026-11-28 | nicolas retiré d'OpenFab, puis quitte de son côté | backoffice (deux comptes) | Nicolas | propre des deux côtés (roster, règles, profil, dossier partagé) ; deux messages restent dans `inbox/` d'OpenFab, personne ne les range | non | oui |
+| 2026-11-28 | Skill `collectif` v2.2, `creation.md` v1.2 : les leçons du jour (solid-css-overlay #65) | dépôt | Claude | — | — | — |
 | 2026-11-28 | OpenFab rejoint Syntonie, acceptée | backoffice | Nicolas | `org:memberOf` écrit dans `about.ttl` (carte statique) ; accepter donne la lecture du roster aux deux agents d'OpenFab, sans choix ; deux longues adresses écrasent la ligne (backoffice #35) | non | oui |
