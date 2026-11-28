@@ -1,0 +1,80 @@
+# Mettre en place les collectifs : journal de pratique
+
+Commencé le 28 novembre 2026, à côté de [points-de-douleur.md](points-de-douleur.md).
+C'est un constat, pas une décision : ce qu'on y apprend nourrit une
+proposition au conseil des makers.
+
+## Pourquoi cette pratique
+
+Syntonie et OpenFab servent de terrain d'entraînement pour tout l'écosystème
+Solid, de bout en bout, avec de vrais comptes :
+
+| Rôle | Qui |
+|---|---|
+| Fournisseur, et collectif parent | Syntonie (`id.syntonie.be`, pod sur `pod.syntonie.be`) |
+| Sous-collectif | OpenFab (`id.openfab.be`), dont Syntonie est copropriétaire du pod |
+| Espace sur la carte | OpenFab, plus tard, via Maps of Making (mom-home) |
+| Membre | les membres d'OpenFab, inscrits chez Syntonie, qui rejoignent OpenFab |
+
+Chaque étape faite ici dit ce qu'elle coûte : qui la fait, combien de temps,
+ce qui casse. C'est de là que viendra la réponse à « que proposer comme
+service, et à quel prix ? », plutôt que d'une estimation.
+
+## Les applications livrées avec une instance
+
+- **backoffice** : le compte, l'agent, les collectifs (adhérer, accepter).
+- **home** : l'application générique livrée avec le backoffice à chaque
+  nouvelle instance. Elle guide et accueille les nouveaux venus. Elle se
+  personnalise pour chaque instance et ses besoins. Premier cas concret :
+  **mom-home**, pour les espaces et les réseaux de Maps of Making ; il sert
+  de prototype à une future « solid-home » du catalogue.
+
+## Quatre chemins pour créer un collectif
+
+| Chemin | Qui écrit les fichiers | État |
+|---|---|---|
+| À la main | la personne, dans Pods, en suivant le how-to du backoffice | documenté |
+| Tuile mom-home « Welcome your members » | home écrit `inbox/`, `config.ttl`, `membres.ttl` | construit, pour un réseau sur la carte |
+| Skill `collectif` (`creation.md`) | personne d'autre que la personne : l'agent constate, rédige le brouillon, vérifie | livré avec le connecteur |
+| Service du fournisseur | le fournisseur | à construire, réservé (ADR 002 de solid-kit) |
+
+## Ce que demande `config.ttl`
+
+Le minimum lisible par le backoffice : un sujet `a sc:Collective`,
+`foaf:name`, `sc:roster`, `ldp:inbox`, chacun exactement une fois. Tout le
+reste est facultatif (mots d'accueil, adresse d'invitation) ou n'existe
+qu'avec un agent (partage, procédures, guide).
+
+Ce qu'il faut demander avant d'écrire, une seule fois :
+
+1. **Le nom court** (`#openfab`) : définitif, chaque membre l'écrit dans son
+   `org:memberOf`.
+2. **Le nom affiché** (`foaf:name`).
+3. **Le titre et le paragraphe d'accueil** (`schema:slogan`,
+   `schema:description`) : ce que voit une personne invitée.
+4. **Agent ou pas** : adhésion seule, ou partage avec un agent commun.
+
+Un fichier complet pour l'étape choisie n'est pas un fichier incomplet. Ce
+qui abîme la confiance d'un nouveau venu, c'est un fichier qui nomme ce qui
+n'existe pas encore, ou qu'il faut corriger juste après.
+
+## Questions pour le conseil
+
+- Un réseau peut-il se mettre en collectif librement, ou est-ce un service
+  (payant) du fournisseur ?
+- Quelle place de stockage pour le compte d'un membre ?
+
+## Journal
+
+Colonnes : *Contrôle ?* = l'étape demande le contrôle d'un pod qui n'est pas
+le sien, ou une main sur le serveur ; *Seul ?* = la personne peut-elle la
+faire seule avec un guide.
+
+| Date | Étape | Chemin | Qui | Friction, ce qui a cassé | Contrôle ? | Seul ? |
+|---|---|---|---|---|---|---|
+| 2026-11-24 | Compte OpenFab, pod, puis lier `id.openfab.be` | backoffice + page CSS | Nicolas + Claude | jeton à ajouter à la main dans la carte statique, puis à retirer | serveur (fichier de la carte) | non |
+| 2026-11-24 | Syntonie copropriétaire du pod OpenFab | page CSS + serveur | Claude | un propriétaire CSS n'a le contrôle que sur les `.acl`, pas sur les données : chaque `.acl` modifiée à la main | serveur | non |
+| 2026-11-26 | Compte Syntonie, chemin court | page CSS | Nicolas | aucune édition à la main : le pod créé avec le WebID externe | non | oui, avec le how-to |
+| 2026-11-26 | Inbox, depuis You | backoffice | Nicolas | « Failed to fetch » : la carte sur `id.<domaine>` n'est pas modifiable par une app ; corrigé par `profile/about.ttl` (backoffice 0.3.2) | non | oui, depuis 0.3.2 |
+| 2026-11-28 | Agent OF_claude, « May act for you » | backoffice | Nicolas | aucune : `acl:delegates` écrit dans `about.ttl` | non | oui |
+| 2026-11-28 | `config.ttl` + `membres.ttl` d'OpenFab | skill `collectif` | à faire | le skill cherche `ldp:inbox` et `acl:delegates` dans la carte seule, pas dans `about.ttl` (à vérifier en pratique) | | |
