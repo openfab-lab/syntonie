@@ -63,6 +63,10 @@ input[aria-invalid="true"],textarea[aria-invalid="true"]{border-color:var(--err)
 .check{display:flex;gap:14px;align-items:flex-start;padding:12px 0;cursor:pointer;}
 .check input{flex:none;width:26px;height:26px;margin-top:1px;accent-color:var(--navy);cursor:pointer;}
 .check span{font-size:0.98rem;}
+fieldset.interests{border:0;min-width:0;}
+fieldset.interests legend{padding:0;font-weight:700;font-size:0.92rem;margin-bottom:6px;}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;}
+@media (max-width:560px){.choices{grid-template-columns:1fr;}}
 .sub{display:none;border-left:4px solid var(--orange);padding:4px 0 0 16px;margin:4px 0 12px 12px;}
 .sub.on{display:block;}
 .fee{background:var(--navy);color:#fff;padding:18px 20px;display:flex;gap:18px;align-items:center;margin-bottom:8px;}
@@ -190,10 +194,23 @@ ol.terms li::before{content:counter(t);position:absolute;left:0;top:0;width:26px
           <input type="text" id="smart" name="smart" maxlength="200">
         </div>
       </div>
-      <div class="f" style="margin-top:14px">
-        <label class="l" for="interests"><span data-i18n="interests"></span> <span class="opt" data-i18n="optional"></span></label>
-        <textarea id="interests" name="interests" maxlength="1000"></textarea>
-      </div>
+      <fieldset class="f interests" style="margin-top:14px">
+        <legend class="l"><span data-i18n="interests"></span> <span class="opt" data-i18n="optional"></span></legend>
+        <div class="choices">
+          <label class="check"><input type="checkbox" name="interests" value="print3d"><span data-i18n="i_print3d"></span></label>
+          <label class="check"><input type="checkbox" name="interests" value="laser_cnc"><span data-i18n="i_laser_cnc"></span></label>
+          <label class="check"><input type="checkbox" name="interests" value="electronics"><span data-i18n="i_electronics"></span></label>
+          <label class="check"><input type="checkbox" name="interests" value="code"><span data-i18n="i_code"></span></label>
+          <label class="check"><input type="checkbox" name="interests" value="repair"><span data-i18n="i_repair"></span></label>
+          <label class="check"><input type="checkbox" name="interests" value="other" id="i_other" data-toggle="sub-other"><span data-i18n="i_other"></span></label>
+        </div>
+        <div class="sub" id="sub-other">
+          <div class="f">
+            <label class="l" for="interests_other" data-i18n="i_other_what"></label>
+            <input type="text" id="interests_other" name="interests_other" maxlength="200">
+          </div>
+        </div>
+      </fieldset>
     </section>
 
     <section class="sec">
@@ -247,7 +264,6 @@ ol.terms li::before{content:counter(t);position:absolute;left:0;top:0;width:26px
     <p class="formerr" id="payerr" role="alert"></p>
     <div class="actions">
       <button class="btn" type="button" data-pay="transfer" data-i18n="paid_transfer"></button>
-      <button class="btn" type="button" data-pay="desk" data-i18n="paid_desk"></button>
     </div>
     <div class="actions" style="margin-top:16px">
       <button class="btn ghost" type="button" id="back" data-i18n="back"></button>
@@ -304,7 +320,9 @@ const I18N = {
     pro_name: "Dénomination", vat: "Numéro de TVA",
     is_smart: "Je passe par Smart",
     smart: "Nom et numéro de l'activité",
-    interests: "Domaines de prédilection ou centres d'intérêt",
+    interests: "Ce qui vous intéresse à l'atelier",
+    i_print3d: "Impression 3D", i_laser_cnc: "Découpe laser et CNC", i_electronics: "Électronique et domotique", i_code: "Hacking et programmation", i_repair: "Réparation (self repair)",
+    i_other: "Autre", i_other_what: "Quoi ?",
     optional: "(facultatif)",
     fee: "L'inscription comme membre implique le paiement d'une cotisation par année civile. La cotisation est valable pour l'année civile en cours.",
     terms_intro: "Par la présente inscription :",
@@ -324,7 +342,7 @@ const I18N = {
     err_net: "L'envoi n'a pas abouti. Vérifiez la connexion et réessayez, ou demandez à un·e bénévole.",
     ok_title: "Fiche envoyée",
     welcome: "Bienvenue,",
-    no_note: "Votre numéro de membre vous sera communiqué par l'équipe.",
+    no_note: "Dès que la trésorerie voit le paiement sur le compte, vous recevez un e-mail de bienvenue avec votre numéro de membre et l'invitation au Discord des membres.",
     pay_title: "La cotisation",
     pay_qr: "Scannez ce code avec votre application bancaire. Le montant et la communication sont déjà remplis.",
     pay_alt: "Autre possibilité, par virement sur le compte",
@@ -332,8 +350,8 @@ const I18N = {
     show: "Montrez cet écran à un·e bénévole : l'inscription est complète quand le paiement est confirmé.",
     code: "Code d'accueil", code_hint: "Demandez-le à un·e bénévole, sur place.",
     err_code: "Ce code d'accueil n'est pas le bon. Demandez-le à un·e bénévole.",
-    pay_intro: "Votre fiche n'est pas encore envoyée. Elle part à l'équipe quand vous confirmez votre paiement ci-dessous. Virement ou carte uniquement, pas de cash : la trace bancaire sert de preuve.",
-    paid_transfer: "J'ai fait le virement", paid_desk: "J'ai payé par carte à l'accueil",
+    pay_intro: "Votre fiche n'est pas encore envoyée. Elle part à l'équipe quand vous confirmez votre paiement ci-dessous. Par QR ou virement uniquement, pas de cash ni de carte : la trace bancaire sert de preuve.",
+    paid_transfer: "J'ai payé (QR ou virement)",
     back: "Modifier ma fiche",
     again: "Nouvelle inscription"
   },
@@ -349,7 +367,9 @@ const I18N = {
     pro_name: "Benaming", vat: "Btw-nummer",
     is_smart: "Ik werk via Smart",
     smart: "Naam en nummer van de activiteit",
-    interests: "Favoriete domeinen of interesses",
+    interests: "Wat je interesseert in de werkplaats",
+    i_print3d: "3D-printen", i_laser_cnc: "Lasersnijden en CNC", i_electronics: "Elektronica en domotica", i_code: "Hacking en programmeren", i_repair: "Herstellen (self repair)",
+    i_other: "Andere", i_other_what: "Wat?",
     optional: "(facultatief)",
     fee: "Inschrijving als lid houdt de betaling in van een lidgeld per kalenderjaar. Het lidgeld is geldig voor het lopende kalenderjaar.",
     terms_intro: "Door deze inschrijving:",
@@ -369,7 +389,7 @@ const I18N = {
     err_net: "Het verzenden is niet gelukt. Controleer de verbinding en probeer opnieuw, of vraag het aan een vrijwilliger.",
     ok_title: "Formulier verzonden",
     welcome: "Welkom,",
-    no_note: "Het team bezorgt je je lidnummer.",
+    no_note: "Zodra de penningmeester de betaling op de rekening ziet, krijg je een welkomstmail met je lidnummer en de uitnodiging voor de Discord van de leden.",
     pay_title: "Het lidgeld",
     pay_qr: "Scan deze code met je bankapp. Het bedrag en de mededeling zijn al ingevuld.",
     pay_alt: "Of via overschrijving op rekening",
@@ -377,8 +397,8 @@ const I18N = {
     show: "Toon dit scherm aan een vrijwilliger: de inschrijving is rond zodra de betaling bevestigd is.",
     code: "Onthaalcode", code_hint: "Vraag hem ter plaatse aan een vrijwilliger.",
     err_code: "Deze onthaalcode klopt niet. Vraag hem aan een vrijwilliger.",
-    pay_intro: "Je formulier is nog niet verzonden. Het vertrekt naar het team zodra je hieronder je betaling bevestigt. Alleen overschrijving of kaart, geen cash: het bankspoor geldt als bewijs.",
-    paid_transfer: "Ik heb overgeschreven", paid_desk: "Ik heb met de kaart aan het onthaal betaald",
+    pay_intro: "Je formulier is nog niet verzonden. Het vertrekt naar het team zodra je hieronder je betaling bevestigt. Alleen via QR of overschrijving, geen cash of kaart: het bankspoor geldt als bewijs.",
+    paid_transfer: "Ik heb betaald (QR of overschrijving)",
     back: "Mijn formulier aanpassen",
     again: "Nieuwe inschrijving"
   },
@@ -394,7 +414,9 @@ const I18N = {
     pro_name: "Company name", vat: "VAT number",
     is_smart: "I work through Smart",
     smart: "Activity name and number",
-    interests: "Areas of interest or expertise",
+    interests: "What interests you at the workshop",
+    i_print3d: "3D printing", i_laser_cnc: "Laser cutting and CNC", i_electronics: "Electronics and home automation", i_code: "Hacking and coding", i_repair: "Repair (self repair)",
+    i_other: "Other", i_other_what: "What?",
     optional: "(optional)",
     fee: "Membership requires payment of a membership fee per calendar year. The membership fee is valid for the current calendar year.",
     terms_intro: "By submitting this registration:",
@@ -414,7 +436,7 @@ const I18N = {
     err_net: "Sending failed. Check the connection and try again, or ask a volunteer.",
     ok_title: "Form sent",
     welcome: "Welcome,",
-    no_note: "The team will send you your member number.",
+    no_note: "As soon as the treasurer sees the payment on the account, you get a welcome email with your member number and the invitation to the members' Discord.",
     pay_title: "The membership fee",
     pay_qr: "Scan this code with your banking app. The amount and the reference are already filled in.",
     pay_alt: "Alternatively, by bank transfer to account",
@@ -422,8 +444,8 @@ const I18N = {
     show: "Show this screen to a volunteer: the registration is complete once the payment is confirmed.",
     code: "Front-desk code", code_hint: "Ask a volunteer for it, on site.",
     err_code: "This front-desk code isn't right. Ask a volunteer for it.",
-    pay_intro: "Your form hasn't been sent yet. It goes to the team when you confirm your payment below. Transfer or card only, no cash: the bank record is the proof.",
-    paid_transfer: "I have made the transfer", paid_desk: "I have paid by card at the front desk",
+    pay_intro: "Your form hasn't been sent yet. It goes to the team when you confirm your payment below. QR code or bank transfer only, no cash or card: the bank record is the proof.",
+    paid_transfer: "I have paid (QR code or transfer)",
     back: "Edit my form",
     again: "New registration"
   }
@@ -492,7 +514,8 @@ function payload(){
     email: v("email").toLowerCase(), phone: v("phone"),
     is_minor: $("is_minor").checked, guardian_name: v("guardian_name"),
     pro_name: v("pro_name"), vat: v("vat"), smart: v("smart"),
-    interests: v("interests"), code: v("code"),
+    interests: Array.from(form.querySelectorAll('input[name="interests"]:checked'), i => i.value),
+    interests_other: $("i_other").checked ? v("interests_other") : "", code: v("code"),
     accepted: $("accepted").checked, guardian_accepted: $("guardian_accepted").checked,
     terms_version: CONFIG.TERMS_VERSION, place: CONFIG.PLACE,
     website: form.elements.website.value

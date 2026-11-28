@@ -58,13 +58,20 @@ Le coût n'est pas un frein : le VPS et les services en ligne existent déjà.
 
 ## Décisions et questions ouvertes
 
-- **Pas de cash pour la cotisation** (décidé) : virement ou carte au terminal
-  uniquement. La trace bancaire sert de preuve supplémentaire.
-- **À décider : confirmation à la personne.** Envoyer une copie de la fiche à
-  l'adresse renseignée dès l'envoi, ou attendre que la fiche soit encodée dans
-  Zoho pour envoyer une vraie confirmation d'inscription ? La seconde option
-  évite de confirmer une inscription dont le paiement n'est pas encore vu.
-  Aujourd'hui, rien n'est envoyé à la personne.
+- **Pas de cash pour la cotisation** (décidé) : QR ou virement manuel
+  uniquement, c'est le même virement. Il n'y a pas de terminal de carte à
+  l'OpenFab. La trace bancaire sert de preuve.
+- **Confirmation à la personne** (proposé le 27 novembre 2026, en test) :
+  rien à l'envoi de la fiche ; un e-mail de bienvenue, avec l'invitation au
+  Discord des membres, quand la trésorerie a vu le paiement sur le compte. Elle
+  l'envoie d'un clic depuis le lien reçu avec la fiche.
+- **Zoho Books** (proposé, en test) : la même page prépare les champs du
+  client et de la facture, à copier. La facture naît après le paiement, rien à
+  annuler. Aucune écriture automatique dans Zoho : une liaison par l'API ne se
+  ferait qu'avec l'accord de la trésorerie.
+- **À fournir : l'invitation Discord**, réglée pour ne jamais expirer. Un lien
+  qui circule laisse entrer n'importe qui : à surveiller, ou à remplacer plus
+  tard par une invitation à usage unique.
 - **À décider : l'adresse de la fiche.** `members.syntonie.be` est long à
   écrire ou à dicter à l'accueil. Pistes : un nom plus court, un QR code
   affiché à l'accueil, un lien depuis le site. Changer d'adresse demande un
