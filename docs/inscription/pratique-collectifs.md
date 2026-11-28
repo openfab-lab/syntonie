@@ -72,6 +72,15 @@ n'existe pas encore, ou qu'il faut corriger juste après.
   l'agent les puise au bon moment. Plus tard, ce que le graphe (Oxigraph)
   accumule devient cette base de connaissance.
 
+## L'agent commun d'un collectif
+
+L'agent commun est celui à qui chaque membre donne la lecture du dossier
+qu'il partage. En changer plus tard oblige chaque membre à repartager :
+il se choisit avant le premier partage. Il est distinct de l'agent
+« opérateur » de la personne qui coordonne. Cette notion n'apparaît que du
+côté du collectif ; un membre n'a que son propre agent. C'est une
+partie de l'accompagnement des coordinateurs, candidate au service.
+
 ## Questions pour le conseil
 
 - Un réseau peut-il se mettre en collectif librement, ou est-ce un service
@@ -100,3 +109,4 @@ faire seule avec un guide.
 | 2026-11-28 | Brouillon de `config.ttl` | skill `collectif` | OF_claude | valide, moitié adhésion seule ; aucune question posée, mais la session était dans le projet Claude « makerspace-PR » (FAQ, réponses déjà faites) : titre et description tirés de ce contexte, en anglais. À refaire sans contexte : l'agent demande-t-il ? | non | oui, si l'agent demande d'abord |
 | 2026-11-28 | Déposer `config.ttl`, public | Pods | Nicolas | aucune ; les règles gardent Syntonie copropriétaire, plus lecture publique (vérifié sans compte : 200). L'agent ne peut pas vérifier « public » lui-même : il demande une fenêtre privée | non | oui |
 | 2026-11-28 | `members.ttl` (nouveau nom), « Only me », `sc:roster` modifié | Pods | Nicolas | gabarit à téléverser : on ne sait pas où le trouver → nouveau fichier + bloc à coller (backoffice #33). « Only me » = le compte connecté seul : Syntonie, copropriétaire, disparaît des règles. Hérité et « Only me » se ressemblent dans Pods. Syntonie remise à la main (lecture + écriture : elle émet les adhésions), et rien ne la propose dans « Named people » (backoffice #34) | non | oui, avec les règles attendues écrites |
+| 2026-11-28 | Demande de nicolas, acceptée | backoffice | Nicolas (deux comptes) | rien de cassé ; « Agents: none » lu comme un manque (backoffice #35) ; Syntonie gardée dans les règles du roster, nicolas et son agent en lecture. À 20+ membres et leurs agents, le résumé des accès devient illisible (backoffice #34) | non | oui |
