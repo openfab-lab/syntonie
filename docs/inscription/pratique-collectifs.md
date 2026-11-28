@@ -77,6 +77,10 @@ n'existe pas encore, ou qu'il faut corriger juste après.
 - Un réseau peut-il se mettre en collectif librement, ou est-ce un service
   (payant) du fournisseur ?
 - Quelle place de stockage pour le compte d'un membre ?
+- Combien de connecteurs pour un membre ? Un WebID par agent veut dire un
+  connecteur par agent dans Claude : léger pour l'opérateur, lourd pour un
+  membre de trois collectifs. Pistes : un connecteur, plusieurs identités au
+  choix ; ou un seul agent par membre, accepté par chaque collectif.
 
 ## Journal
 
