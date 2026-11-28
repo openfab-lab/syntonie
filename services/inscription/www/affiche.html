@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Farde d'accueil : inscription des membres — Syntonie asbl</title>
+<!--
+  Page A4 pour la farde d'accueil. Ouvrir /affiche#c=<code d'accueil> puis imprimer.
+  Le code vient du fragment (#…) : il ne part pas au serveur et n'est pas dans ce dépôt.
+-->
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{--navy:#14233A;--ink:#1B2A40;--mid:#52607A;--line:#C9C2B2;--orange:#E8831A;--orange-dk:#B55F0A;
+  --f-body:'Atkinson Hyperlegible',system-ui,sans-serif;--f-display:'Spectral',Georgia,serif;--f-mono:'Syne Mono',ui-monospace,monospace;}
+@page{size:A4;margin:14mm;}
+html{font-size:11.5pt;}
+body{font-family:var(--f-body);color:var(--ink);line-height:1.45;background:#fff;}
+.page{max-width:182mm;margin:0 auto;padding:0;}
+.top{display:flex;justify-content:space-between;align-items:baseline;border-bottom:4px solid var(--orange);padding-bottom:6px;}
+.top b{font-size:1.15rem;color:var(--navy);}
+.top span{font-family:var(--f-mono);font-size:0.75rem;letter-spacing:1.5px;color:var(--mid);}
+h1{font-family:var(--f-display);font-size:1.9rem;line-height:1.15;color:var(--navy);margin:14px 0 4px;}
+.lead{color:var(--mid);margin-bottom:14px;}
+.scan{display:grid;grid-template-columns:68mm 1fr;gap:8mm;align-items:center;border:2px solid var(--navy);padding:6mm;}
+#qr svg{width:100%;height:auto;display:block;}
+.scan h2{font-size:1.25rem;color:var(--navy);margin-bottom:6px;}
+.scan p{margin-bottom:6px;}
+.mono{font-family:var(--f-mono);font-size:1.05rem;letter-spacing:1px;color:var(--navy);}
+.en{color:var(--mid);font-size:0.9rem;}
+h3{font-size:0.85rem;letter-spacing:1.2px;text-transform:uppercase;color:var(--navy);margin:16px 0 6px;border-top:2px solid var(--navy);padding-top:8px;}
+ol{padding-left:1.3em;}
+ol li{margin-bottom:5px;}
+ol li b{color:var(--navy);}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8mm;}
+ul{list-style:none;}
+ul li{padding-left:1.1em;text-indent:-1.1em;margin-bottom:4px;}
+ul li::before{content:"— ";color:var(--orange-dk);}
+.foot{margin-top:14px;font-size:0.82rem;color:var(--mid);border-top:1px solid var(--line);padding-top:6px;}
+.nocode{display:none;max-width:40rem;margin:40px auto;font-family:system-ui,sans-serif;}
+.nocode input{font:inherit;padding:8px;border:1.5px solid var(--navy);width:16rem;}
+.nocode button{font:inherit;padding:8px 14px;background:var(--navy);color:#fff;border:0;cursor:pointer;}
+@media screen{body{background:#eee;} .page{background:#fff;padding:14mm;margin:16px auto;box-shadow:0 2px 10px rgba(0,0,0,.15);max-width:210mm;}}
+</style>
+</head>
+<body>
+
+<div class="nocode" id="nocode">
+  <p>Cette page se prépare avec le code d'accueil : ouvrez <code>/affiche#c=&lt;code&gt;</code>, ou tapez-le ici.</p>
+  <p><input id="c" autocomplete="off"> <button id="go">Préparer la page</button></p>
+</div>
+
+<div class="page" id="page" hidden>
+  <div class="top"><b>Syntonie asbl · OpenFab</b><span>FARDE D'ACCUEIL</span></div>
+
+  <h1>Un nouveau membre ? Inscription en 5 minutes</h1>
+  <p class="lead">Tout se fait sur le téléphone de la personne. Vous n'encaissez rien et ne notez rien sur papier.</p>
+
+  <div class="scan">
+    <div id="qr"></div>
+    <div>
+      <h2>À scanner avec l'appareil photo du téléphone</h2>
+      <p>La fiche s'ouvre, le code d'accueil est déjà rempli.</p>
+      <p>Sans QR : <span class="mono" id="url"></span><br>code d'accueil : <span class="mono" id="code"></span></p>
+      <p class="en">New member? Scan this code with your phone camera. The form is in French, Dutch and English.</p>
+    </div>
+  </div>
+
+  <h3>Ce que fait la personne</h3>
+  <ol>
+    <li><b>Elle remplit la fiche :</b> identité, centres d'intérêt, règlement à accepter. Moins de 18 ans : un parent ou une personne responsable remplit et accepte sa partie.</li>
+    <li><b>Elle paie <span id="fee">25</span> € depuis son téléphone</b>, avec le QR bancaire qui s'affiche, ou par virement. La communication est déjà remplie.</li>
+    <li><b>Elle clique « J'ai payé (QR ou virement) ».</b> C'est à ce moment que la fiche part à l'équipe.</li>
+    <li><b>Elle reçoit un e-mail de bienvenue</b> avec le lien du Discord des membres, quand la trésorerie voit le paiement arriver (quelques jours au plus).</li>
+  </ol>
+
+  <div class="two">
+    <div>
+      <h3>Pas d'espèces, pas de carte</h3>
+      <ul>
+        <li>Il n'y a pas de terminal de paiement : QR et virement, c'est le même virement.</li>
+        <li>Le relevé bancaire est la preuve : rien à vérifier à l'accueil.</li>
+        <li>Pas de téléphone sous la main ? La personne note l'adresse et le code ci-dessus, et s'inscrit plus tard, chez elle.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Un souci ?</h3>
+      <ul>
+        <li>« Code pas bon » : le code a changé, cette page est périmée. Prévenir l'équipe.</li>
+        <li>Pas d'e-mail de bienvenue après une semaine : écrire à <b>contact@syntonie.be</b>.</li>
+        <li>Toute autre question : <b>contact@syntonie.be</b>.</li>
+      </ul>
+    </div>
+  </div>
+
+  <p class="foot">Ce QR contient le code d'accueil : il sert à tenir les robots à l'écart du formulaire. Ne le publiez pas en ligne (site, réseaux, Discord public). S'il fuit, l'équipe change le code et réimprime cette page. Imprimée le <span id="date"></span>.</p>
+</div>
+
+<script src="qrcode.js"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+function render(code){
+  const url = location.origin + "/#c=" + encodeURIComponent(code);
+  qrcode.stringToBytes = qrcode.stringToBytesFuncs["UTF-8"];
+  const qr = qrcode(0, "M");
+  qr.addData(url, "Byte");
+  qr.make();
+  $("qr").innerHTML = qr.createSvgTag({ cellSize: 4, margin: 2, scalable: true });
+  $("url").textContent = location.host;
+  $("code").textContent = code;
+  $("date").textContent = new Date().toLocaleDateString("fr-BE", { day: "numeric", month: "long", year: "numeric" });
+  $("nocode").style.display = "none";
+  $("page").hidden = false;
+}
+const code = new URLSearchParams(location.hash.slice(1)).get("c");
+if (code) render(code);
+else {
+  $("nocode").style.display = "block";
+  $("go").addEventListener("click", () => { const c = $("c").value.trim(); if (c) { history.replaceState(null, "", "#c=" + encodeURIComponent(c)); render(c); } });
+}
+</script>
+</body>
+</html>

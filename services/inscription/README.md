@@ -14,8 +14,12 @@ En ligne sur <https://members.syntonie.be>, en mode test.
 Deux garde-fous, nés de l'expérience (des inscriptions en ligne jamais payées
 s'ajoutaient à la liste des membres) :
 
-- **Un code d'accueil** (`ACCESS_CODE`) est demandé en tête de fiche. Un·e
-  bénévole le donne sur place : on ne s'inscrit pas sans venir à l'atelier.
+- **Un code d'accueil** (`ACCESS_CODE`, vide = fiche ouverte) tient les robots
+  à l'écart. Il arrive par le QR de la farde d'accueil : la page A4
+  `/affiche#c=<code>` (`www/affiche.html`) se prépare dans le navigateur et
+  s'imprime. Le QR ouvre `/#c=<code>` : le champ est rempli et caché. Le code
+  reste dans le fragment (#…), jamais dans les journaux ni dans ce dépôt. S'il
+  fuit : nouvelle valeur dans `.env`, `docker compose up -d`, réimprimer.
 - **Rien n'est envoyé avant le paiement déclaré.** La fiche part quand la
   personne clique « J'ai payé (QR ou virement) ». Il n'y a pas de terminal de
   carte : QR et virement manuel sont le même virement. Qui s'arrête au QR ne

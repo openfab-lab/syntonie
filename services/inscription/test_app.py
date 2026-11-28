@@ -124,6 +124,12 @@ class Flow(unittest.TestCase):
         self.assertIn("Paiement vu", body)
         self.assertNotIn("__TEST_MODE__", body)
 
+    def test_poster_page_served(self):
+        with urllib.request.urlopen(BASE + "/affiche") as res:
+            body = res.read().decode()
+        self.assertIn("FARDE D'ACCUEIL", body)
+        self.assertIn('"/#c="', body)
+
 
 if __name__ == "__main__":
     unittest.main()

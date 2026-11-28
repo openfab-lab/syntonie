@@ -73,6 +73,7 @@ LIMITS = {"last_name": 100, "first_name": 100, "email": 200, "phone": 40, "guard
 EMAIL_RE = re.compile(r"^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]{2,}$")
 STATIC = {"/": ("index.html", "text/html; charset=utf-8"),
           "/confirmer": ("confirmer.html", "text/html; charset=utf-8"),
+          "/affiche": ("affiche.html", "text/html; charset=utf-8"),
           "/qrcode.js": ("qrcode.js", "text/javascript; charset=utf-8")}
 CSP = ("default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; "
        "img-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'")

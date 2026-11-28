@@ -348,7 +348,7 @@ const I18N = {
     pay_alt: "Autre possibilité, par virement sur le compte",
     pay_comm: "Communication :",
     show: "Montrez cet écran à un·e bénévole : l'inscription est complète quand le paiement est confirmé.",
-    code: "Code d'accueil", code_hint: "Demandez-le à un·e bénévole, sur place.",
+    code: "Code d'accueil", code_hint: "Scannez le QR code de la farde d'accueil, ou demandez le code à un·e bénévole.",
     err_code: "Ce code d'accueil n'est pas le bon. Demandez-le à un·e bénévole.",
     pay_intro: "Votre fiche n'est pas encore envoyée. Elle part à l'équipe quand vous confirmez votre paiement ci-dessous. Par QR ou virement uniquement, pas de cash ni de carte : la trace bancaire sert de preuve.",
     paid_transfer: "J'ai payé (QR ou virement)",
@@ -395,7 +395,7 @@ const I18N = {
     pay_alt: "Of via overschrijving op rekening",
     pay_comm: "Mededeling:",
     show: "Toon dit scherm aan een vrijwilliger: de inschrijving is rond zodra de betaling bevestigd is.",
-    code: "Onthaalcode", code_hint: "Vraag hem ter plaatse aan een vrijwilliger.",
+    code: "Onthaalcode", code_hint: "Scan de QR-code in de onthaalmap, of vraag de code aan een vrijwilliger.",
     err_code: "Deze onthaalcode klopt niet. Vraag hem aan een vrijwilliger.",
     pay_intro: "Je formulier is nog niet verzonden. Het vertrekt naar het team zodra je hieronder je betaling bevestigt. Alleen via QR of overschrijving, geen cash of kaart: het bankspoor geldt als bewijs.",
     paid_transfer: "Ik heb betaald (QR of overschrijving)",
@@ -442,7 +442,7 @@ const I18N = {
     pay_alt: "Alternatively, by bank transfer to account",
     pay_comm: "Reference:",
     show: "Show this screen to a volunteer: the registration is complete once the payment is confirmed.",
-    code: "Front-desk code", code_hint: "Ask a volunteer for it, on site.",
+    code: "Front-desk code", code_hint: "Scan the QR code in the front-desk folder, or ask a volunteer for the code.",
     err_code: "This front-desk code isn't right. Ask a volunteer for it.",
     pay_intro: "Your form hasn't been sent yet. It goes to the team when you confirm your payment below. QR code or bank transfer only, no cash or card: the bank record is the proof.",
     paid_transfer: "I have paid (QR code or transfer)",
@@ -515,7 +515,7 @@ function payload(){
     is_minor: $("is_minor").checked, guardian_name: v("guardian_name"),
     pro_name: v("pro_name"), vat: v("vat"), smart: v("smart"),
     interests: Array.from(form.querySelectorAll('input[name="interests"]:checked'), i => i.value),
-    interests_other: $("i_other").checked ? v("interests_other") : "", code: v("code"),
+    interests_other: $("i_other").checked ? v("interests_other") : "", code: linkCode || v("code"),
     accepted: $("accepted").checked, guardian_accepted: $("guardian_accepted").checked,
     terms_version: CONFIG.TERMS_VERSION, place: CONFIG.PLACE,
     website: form.elements.website.value
@@ -581,7 +581,7 @@ form.addEventListener("submit", async (e) => {
     show("pay");
   } catch (ex) {
     err.textContent = t(ex.status === 403 ? "err_code" : "err_net"); err.classList.add("on");
-    if (ex.status === 403) { mark($("code"), false); $("code").focus(); }
+    if (ex.status === 403) { linkCode = ""; $("code-f").style.display = "block"; mark($("code"), false); $("code").focus(); }
   } finally {
     btn.disabled = false; btn.textContent = t("submit");
   }
@@ -613,7 +613,7 @@ $("again").addEventListener("click", () => {
   document.querySelectorAll(".msg.on").forEach(m => m.classList.remove("on"));
   pending = null;
   show("form");
-  (CONFIG.NEED_CODE ? $("code") : $("last_name")).focus();
+  (CONFIG.NEED_CODE && !linkCode ? $("code") : $("last_name")).focus();
 });
 
 document.querySelectorAll("[data-toggle]").forEach(b => b.addEventListener("change", () => toggleSub(b)));
@@ -632,7 +632,10 @@ document.querySelectorAll(".fee-amount").forEach(el => { el.textContent = CONFIG
 document.querySelectorAll(".iban").forEach(el => { el.textContent = CONFIG.IBAN; });
 document.querySelectorAll(".terms-version").forEach(el => { el.textContent = CONFIG.TERMS_VERSION; });
 if (CONFIG.TEST_MODE) $("demo").style.display = "block";
-if (CONFIG.NEED_CODE) $("code-f").style.display = "block";
+// Code d'accueil apporté par le QR de la farde : members.syntonie.be/#c=<code>.
+// Le fragment (#…) ne part jamais au serveur, donc pas dans les journaux.
+let linkCode = new URLSearchParams(location.hash.slice(1)).get("c") || "";
+if (CONFIG.NEED_CODE && !linkCode) $("code-f").style.display = "block";
 if (CONFIG.RULES_URL) { $("rules").style.display = "block"; $("rules-link").href = CONFIG.RULES_URL; }
 const urlLang = new URLSearchParams(location.search).get("lang");
 setLang(urlLang || (navigator.language || "fr").slice(0, 2));
