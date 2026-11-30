@@ -91,9 +91,30 @@ Le service tourne derrière la passerelle Caddy (`openfab-lab/syntonie-gateway`,
 `caddy/sites/members.caddy`), sur le réseau Docker `gateway`, sans port publié.
 
 ```sh
-rsync -a --delete --exclude .env services/inscription/ syntonie:/srv/members/
+rsync -a --delete --exclude .env --exclude __pycache__ services/inscription/ syntonie:/srv/members/
 ssh syntonie 'cd /srv/members && docker compose up -d --build'
 ```
+
+## Portes d'entrée
+
+Une seule fiche, plusieurs portes. L'adhésion est toujours enregistrée par
+Syntonie ASBL (même compte, même équipe, même lien de confirmation) ; la porte
+ne change que l'habillage et les textes.
+
+| Chemin | Porte | Thème |
+|---|---|---|
+| `/` | OpenFab (les affiches imprimées pointent vers `/#c=<code>`) | `openfab-light` |
+| `/openfab/` | OpenFab | `openfab-light` |
+| `/syntonie/` | Syntonie (pas de centres d'intérêt de l'atelier) | `syntonie-light` |
+
+La porte part avec la fiche : ligne « Porte d'entrée » dans le mail à l'équipe,
+e-mail de bienvenue « Bienvenue à Syntonie » pour la porte Syntonie. La
+communication du virement ne change pas (à délibérer avec la trésorerie).
+Ajouter une porte : `DOORS` dans `app.py` et dans `www/index.html`.
+
+`www/trame.css` porte les jetons de la Trame (couleurs des six thèmes, motif de
+fond, polices). Les polices (Atkinson Hyperlegible, Spectral ; licence OFL) sont
+servies par le service depuis `www/fonts/` : aucune requête vers Google.
 
 ## Ce que ce MVP ne fait pas
 

@@ -5,7 +5,9 @@ Un seul fichier, bibliothèque standard uniquement. Rien n'est stocké ici :
 chaque fiche validée est envoyée à l'adresse de l'association (via Resend),
 où elle est encodée à la main. Le numéro de membre est attribué à l'encodage.
 
-  GET  /                   la fiche (www/index.html)
+  GET  /                   la fiche (www/index.html), porte OpenFab
+  GET  /openfab/ /syntonie/  la même fiche, habillée selon la porte d'entrée
+                           (l'adhésion va toujours à Syntonie ASBL)
   POST /api/verifier       valide la fiche et le code d'accueil, n'envoie rien
   POST /api/inscriptions   valide la fiche et l'envoie par e-mail, une fois le
                            paiement déclaré par la personne
@@ -71,11 +73,21 @@ RATE_MAX, RATE_WINDOW = 30, 600  # 30 fiches / 10 min par adresse IP
 LIMITS = {"last_name": 100, "first_name": 100, "email": 200, "phone": 40, "guardian_name": 200,
           "pro_name": 200, "vat": 40, "smart": 200, "interests_other": 200, "place": 80, "terms_version": 20, "code": 40}
 EMAIL_RE = re.compile(r"^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]{2,}$")
+# Portes d'entrée : même fiche, même compte, même équipe ; seuls l'habillage
+# (thème de la Trame) et les textes changent. "/" reste OpenFab : les affiches
+# déjà imprimées pointent vers members.syntonie.be/#c=<code>.
+DOORS = {"openfab": {"name": "OpenFab", "theme": "openfab-light"},
+         "syntonie": {"name": "Syntonie", "theme": "syntonie-light"}}
+DEFAULT_DOOR = "openfab"
+DOOR_PATHS = {"/": DEFAULT_DOOR, "/openfab": "openfab", "/openfab/": "openfab",
+              "/syntonie": "syntonie", "/syntonie/": "syntonie"}
+FONTS = {"atkinson-400.woff2", "atkinson-400i.woff2", "atkinson-700.woff2", "spectral-700.woff2"}
 STATIC = {"/": ("index.html", "text/html; charset=utf-8"),
+          "/trame.css": ("trame.css", "text/css; charset=utf-8"),
           "/confirmer": ("confirmer.html", "text/html; charset=utf-8"),
           "/affiche": ("affiche.html", "text/html; charset=utf-8"),
           "/qrcode.js": ("qrcode.js", "text/javascript; charset=utf-8")}
-CSP = ("default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; "
+CSP = ("default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; "
        "img-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'")
 
 _lock = threading.Lock()
@@ -130,6 +142,7 @@ def clean(data, need_payment):
                 seen[part.lower()] = part
         out["interests_other"] = ", ".join(seen.values())
     out["lang"] = data.get("lang") if data.get("lang") in ("fr", "nl", "en") else "fr"
+    out["door"] = data.get("door") if data.get("door") in DOORS else DEFAULT_DOOR
     out["is_minor"] = data.get("is_minor") is True
     out["guardian_accepted"] = data.get("guardian_accepted") is True
     for key in ("last_name", "first_name", "phone", "terms_version"):
@@ -161,6 +174,7 @@ def mail_text(f, stamp, year, link=""):
         "E-mail : " + f["email"],
         "Téléphone : " + f["phone"],
         "Langue de la fiche : " + f["lang"],
+        "Porte d'entrée : " + DOORS[f["door"]]["name"],
         "",
         "Mineur·e : " + yes(f["is_minor"]),
     ]
@@ -292,8 +306,30 @@ WELCOME = {
 }
 
 
+# Porte Syntonie : même e-mail, sans l'atelier.
+WELCOME_SYNTONIE = {
+    "fr": ("Bienvenue à Syntonie",
+           "Bonjour {first},\n\nVotre cotisation {year} est bien arrivée : vous êtes membre de "
+           "Syntonie asbl jusqu'au 31 décembre {year}.{number}\n\n"
+           "{discord}Pour toute question, répondez simplement à cet e-mail.\n\nÀ bientôt,\n"
+           "L'équipe de Syntonie",
+           WELCOME["fr"][2], WELCOME["fr"][3]),
+    "nl": ("Welkom bij Syntonie",
+           "Hallo {first},\n\nJe lidgeld {year} is goed aangekomen: je bent lid van Syntonie vzw "
+           "tot 31 december {year}.{number}\n\n"
+           "{discord}Vragen? Antwoord gewoon op deze e-mail.\n\nTot snel,\nHet Syntonie-team",
+           WELCOME["nl"][2], WELCOME["nl"][3]),
+    "en": ("Welcome to Syntonie",
+           "Hello {first},\n\nYour {year} membership fee has arrived: you are a member of Syntonie asbl "
+           "until 31 December {year}.{number}\n\n"
+           "{discord}Any question? Just reply to this email.\n\nSee you soon,\nThe Syntonie team",
+           WELCOME["en"][2], WELCOME["en"][3]),
+}
+
+
 def welcome_mail(f, number):
-    subject, text, num_line, discord_line = WELCOME.get(f.get("lang"), WELCOME["fr"])
+    table = WELCOME_SYNTONIE if f.get("door") == "syntonie" else WELCOME  # fiche sans porte = OpenFab
+    subject, text, num_line, discord_line = table.get(f.get("lang"), table["fr"])
     text = text.format(
         first=f["first_name"], year=f["year"],
         number=num_line.format(n=number) if number else "",
@@ -349,10 +385,16 @@ class Handler(BaseHTTPRequestHandler):
         path = urlparse(self.path).path
         if path == "/health":
             return self.reply(200, "ok")
-        if path in STATIC:
-            name, ctype = STATIC[path]
+        if path.startswith("/fonts/") and path[7:] in FONTS:
+            with open(os.path.join(WWW, "fonts", path[7:]), "rb") as fh:
+                return self.reply(200, fh.read(), "font/woff2")
+        door = DOOR_PATHS.get(path)
+        if door or path in STATIC:
+            name, ctype = STATIC["/" if door else path]
             with open(os.path.join(WWW, name), "rb") as fh:
                 body = fh.read()
+            if door:
+                body = body.replace(b"__DOOR__", door.encode()).replace(b"__THEME__", DOORS[door]["theme"].encode())
             if name.endswith(".html"):
                 body = body.replace(b"__TEST_MODE__", b"1" if TEST_MODE else b"0")
                 body = body.replace(b"__NEED_CODE__", b"1" if ACCESS_CODE else b"0")

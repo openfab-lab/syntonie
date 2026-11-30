@@ -1,290 +1,314 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-theme="__THEME__">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="robots" content="noindex">
-<title>Inscription membre — Syntonie asbl</title>
+<title>Inscription membre — Syntonie ASBL</title>
+<link rel="stylesheet" href="/trame.css">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
-:root{
-  --u:60px;
-  --paper:#F3EEE3;
-  --sheet:#FBF8F1;
-  --navy:#14233A;
-  --ink:#1B2A40;
-  --mid:#52607A;
-  --line:#C9C2B2;
-  --grid:rgba(20,35,58,0.06);
-  --orange:#E8831A;
-  --orange-dk:#B55F0A;
-  --ok:#2F6B3A;
-  --err:#A8321F;
-  --f-body:'Atkinson Hyperlegible',system-ui,sans-serif;
-  --f-display:'Spectral',Georgia,serif;
-  --f-mono:'Syne Mono',ui-monospace,monospace;
-}
-html{font-size:17px;}
-body{
-  font-family:var(--f-body);color:var(--ink);line-height:1.55;min-height:100vh;
-  background-color:var(--paper);
-  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
-  background-size:var(--u) var(--u);
-}
-.top{background:var(--navy);color:#fff;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 20px;border-bottom:6px solid var(--orange);}
-.brand{display:flex;align-items:baseline;gap:10px;}
-.brand b{font-size:1.25rem;letter-spacing:-0.3px;}
-.brand span{font-family:var(--f-mono);font-size:0.68rem;letter-spacing:1.5px;opacity:0.7;}
-.langs{display:flex;border:1px solid rgba(255,255,255,0.4);}
-.langs button{font-family:var(--f-mono);font-size:0.85rem;letter-spacing:1px;background:transparent;color:#fff;border:0;padding:10px 16px;min-width:52px;cursor:pointer;}
-.langs button+button{border-left:1px solid rgba(255,255,255,0.4);}
-.langs button[aria-pressed="true"]{background:var(--orange);color:var(--navy);font-weight:700;}
-.demo{display:none;background:var(--orange);color:var(--navy);font-family:var(--f-mono);font-size:0.8rem;letter-spacing:1px;text-align:center;padding:8px 12px;}
-.wrap{max-width:760px;margin:0 auto;padding:32px 16px 80px;}
-.sheet{background:var(--sheet);border:1px solid var(--line);box-shadow:8px 8px 0 var(--navy);padding:36px 32px;}
-h1{font-family:var(--f-display);font-size:2rem;line-height:1.15;color:var(--navy);margin-bottom:10px;}
-.mission{color:var(--mid);font-size:0.95rem;max-width:60ch;margin-bottom:8px;}
-.sec{margin-top:36px;padding-top:20px;border-top:2px solid var(--navy);}
-.sec-h{display:flex;align-items:baseline;gap:12px;margin-bottom:18px;}
-.sec-n{font-family:var(--f-mono);font-size:0.8rem;color:var(--orange-dk);letter-spacing:1px;}
-h2{font-size:1.05rem;letter-spacing:1.2px;text-transform:uppercase;color:var(--navy);}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
-.f{margin-bottom:16px;}
-label.l{display:block;font-weight:700;font-size:0.92rem;margin-bottom:6px;}
-.opt{font-weight:400;color:var(--mid);font-size:0.85rem;}
-input[type=text],input[type=email],input[type=tel],textarea{
-  width:100%;font:inherit;color:var(--ink);background:#fff;border:1.5px solid var(--navy);border-radius:0;padding:12px 14px;min-height:50px;
-}
-textarea{min-height:96px;resize:vertical;}
-input:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--orange);outline-offset:2px;}
-input[aria-invalid="true"],textarea[aria-invalid="true"]{border-color:var(--err);background:#FFF6F3;}
-.msg{display:none;color:var(--err);font-size:0.85rem;margin-top:5px;}
+html{font-size:17px;-webkit-text-size-adjust:100%;}
+body{font-family:var(--font-body);color:var(--ink);background:var(--room);line-height:1.55;}
+button,input,textarea{font:inherit;color:inherit;}
+.app{min-height:100vh;}
+
+/* Le mur : bande du haut sur téléphone, colonne fixe à gauche sur ordinateur */
+.wall{background:var(--wall);color:var(--wall-ink);display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:10px max(16px,env(safe-area-inset-right)) 10px max(16px,env(safe-area-inset-left));}
+.brand{display:flex;gap:10px;align-items:center;}
+.brand svg{flex:none;stroke:var(--accent);}
+.brand b{display:block;font-weight:700;font-size:1.05rem;line-height:1.2;color:var(--wall-ink);}
+.lbl{display:block;font-size:0.62rem;letter-spacing:1.6px;color:var(--wall-label);text-transform:uppercase;}
+.steps,.asbl{display:none;}
+.langs{display:flex;}
+.langs button{background:transparent;border:1px solid var(--wall-label);color:var(--wall-ink);font-size:0.72rem;letter-spacing:1.2px;min-width:44px;min-height:44px;cursor:pointer;}
+.langs button+button{border-left:0;}
+.langs button[aria-pressed="true"]{background:var(--wall-ink);color:var(--wall);font-weight:700;}
+
+/* La pièce */
+.room{background-color:var(--room);background-image:var(--motif);background-size:var(--motif-size);min-height:calc(100vh - 64px);
+  display:flex;flex-direction:column;padding:0 max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left));}
+.demo{display:none;background:var(--accent);color:#fff;font-size:0.75rem;font-weight:700;letter-spacing:1px;text-align:center;padding:6px 10px;margin:0 -16px;}
+.prog{display:flex;gap:6px;padding-top:16px;}
+.prog span{flex:1;height:4px;background:var(--rule);}
+.prog span.on{background:var(--accent);}
+.screen{flex:1;display:flex;flex-direction:column;}
+.screen[hidden],.step[hidden]{display:none;}
+.body{flex:1;display:flex;flex-direction:column;gap:16px;padding:12px 0 24px;max-width:640px;width:100%;}
+.eb{font-size:0.66rem;font-weight:700;letter-spacing:2.2px;color:var(--accent-text);text-transform:uppercase;}
+h1{font-family:var(--font-display);font-weight:700;font-size:1.8rem;line-height:1.1;text-wrap:balance;outline:none;}
+.lead{font-style:italic;font-size:1.05rem;line-height:1.45;color:var(--ink-2);max-width:60ch;}
+.hint{font-size:0.88rem;color:var(--ink-3);}
+.f{display:flex;flex-direction:column;gap:5px;}
+.row{display:grid;grid-template-columns:1fr;gap:16px;}
+label.l,legend.l{font-weight:700;font-size:0.92rem;}
+.opt{font-weight:400;color:var(--ink-3);font-size:0.85rem;}
+input[type=text],input[type=email],input[type=tel]{width:100%;background:#fff;border:1.5px solid var(--ink);border-radius:0;padding:11px 13px;min-height:50px;color:var(--ink);}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;}
+h1:focus,h1:focus-visible{outline:none;}
+input[aria-invalid="true"]{border-color:var(--err);background:#FFF6F3;}
+.msg{display:none;color:var(--err);font-size:0.85rem;}
 .msg.on{display:block;}
-.check{display:flex;gap:14px;align-items:flex-start;padding:12px 0;cursor:pointer;}
-.check input{flex:none;width:26px;height:26px;margin-top:1px;accent-color:var(--navy);cursor:pointer;}
-.check span{font-size:0.98rem;}
-fieldset.interests{border:0;min-width:0;}
-fieldset.interests legend{padding:0;font-weight:700;font-size:0.92rem;margin-bottom:6px;}
-.choices{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;}
-@media (max-width:560px){.choices{grid-template-columns:1fr;}}
-.sub{display:none;border-left:4px solid var(--orange);padding:4px 0 0 16px;margin:4px 0 12px 12px;}
-.sub.on{display:block;}
-.fee{background:var(--navy);color:#fff;padding:18px 20px;display:flex;gap:18px;align-items:center;margin-bottom:8px;}
-.fee-n{font-family:var(--f-mono);font-size:2rem;color:var(--orange);white-space:nowrap;}
-.fee p{font-size:0.95rem;}
-ol.terms{list-style:none;counter-reset:t;margin-bottom:12px;}
-ol.terms li{counter-increment:t;position:relative;padding:0 0 14px 40px;font-size:0.95rem;max-width:68ch;}
-ol.terms li::before{content:counter(t);position:absolute;left:0;top:0;width:26px;height:26px;background:var(--navy);color:#fff;font-family:var(--f-mono);font-size:0.8rem;display:flex;align-items:center;justify-content:center;}
-.rules{display:none;margin-bottom:14px;font-size:0.95rem;}
-.rules a{color:var(--orange-dk);font-weight:700;}
-.agree{background:#fff;border:1.5px solid var(--navy);padding:4px 16px;margin-top:10px;}
+.check{display:flex;gap:12px;align-items:flex-start;padding:9px 0;cursor:pointer;min-height:44px;}
+.check input{flex:none;width:24px;height:24px;margin-top:1px;accent-color:var(--ink);cursor:pointer;}
+fieldset{border:0;min-width:0;}
+.choices{display:grid;grid-template-columns:1fr;gap:0 16px;}
+.sub{display:none;border-left:4px solid var(--accent);padding:2px 0 2px 14px;margin:0 0 4px 10px;}
+.sub.on{display:flex;flex-direction:column;gap:14px;}
+#code-f{display:none;}
+
+/* Règles : une ligne par engagement, texte complet en dépliant */
+.terms{border-top:1px solid var(--rule);}
+.terms details{border-bottom:1px solid var(--rule);}
+.terms summary{cursor:pointer;list-style:none;display:flex;gap:12px;align-items:center;min-height:52px;padding:8px 0;font-weight:700;}
+.terms summary::-webkit-details-marker{display:none;}
+.terms summary .n{flex:none;width:26px;height:26px;background:var(--ink);color:var(--room);font-size:0.8rem;display:flex;align-items:center;justify-content:center;}
+.terms summary .r{margin-left:auto;font-size:0.7rem;letter-spacing:1.4px;color:var(--link);font-weight:700;}
+.terms details[open] .r{visibility:hidden;}
+.terms details p{padding:0 0 14px 38px;font-size:0.92rem;color:var(--ink-2);max-width:68ch;}
+.rules{display:none;}
+.rules a,.link{color:var(--link);font-weight:700;}
+.agree{border:1.5px solid var(--ink);background:#fff;padding:2px 14px;}
 .agree .check span{font-weight:700;}
-.meta{font-family:var(--f-mono);font-size:0.8rem;color:var(--mid);margin-top:14px;}
-.btn{font:inherit;font-weight:700;font-size:1.05rem;letter-spacing:0.5px;background:var(--orange);color:var(--navy);border:2px solid var(--navy);padding:16px 28px;min-height:58px;cursor:pointer;box-shadow:4px 4px 0 var(--navy);text-decoration:none;display:inline-block;}
-.btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--navy);}
-.btn[disabled]{opacity:0.55;cursor:wait;}
-.btn.ghost{background:transparent;box-shadow:none;font-weight:400;font-size:0.95rem;}
-.actions{margin-top:32px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;}
-.formerr{display:none;color:var(--err);font-weight:700;margin-top:18px;}
+.meta{font-size:0.78rem;color:var(--ink-3);}
+
+/* Cotisation */
+.card{border:1.5px solid var(--ink);background:#fff;padding:0 14px;}
+.line{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--rule);}
+.line:last-child{border-bottom:0;}
+.line>div{flex:1;min-width:0;}
+.k{display:block;font-size:0.62rem;letter-spacing:1.6px;color:var(--ink-3);text-transform:uppercase;}
+.v{font-weight:700;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;}
+.cp{flex:none;min-height:44px;min-width:76px;background:transparent;border:1.5px solid var(--ink);color:var(--ink);font-weight:700;font-size:0.85rem;cursor:pointer;}
+.cp.ok{background:var(--ink);color:var(--room);}
+.paygrid{display:flex;flex-direction:column-reverse;gap:16px;}
+.qrbox{display:none;flex-direction:column;gap:8px;}
+.qrbox.on{display:flex;}
+.qr{width:220px;max-width:100%;background:#fff;border:1.5px solid var(--ink);padding:6px;}
+.qr svg{display:block;width:100%;height:auto;}
+.legal{font-size:0.9rem;color:var(--ink-2);border-left:4px solid var(--accent);padding:2px 0 2px 12px;max-width:60ch;}
+.show{border-left:4px solid var(--accent);padding:10px 14px;background:#fff;font-weight:700;}
+
+/* Barre d'action : collée en bas sur téléphone */
+.bar{position:sticky;bottom:0;background:var(--room);border-top:1px solid var(--rule);display:flex;flex-direction:column;gap:4px;
+  padding:12px 0 max(16px,env(safe-area-inset-bottom));margin:0 -16px;padding-left:16px;padding-right:16px;}
+.btn{min-height:54px;background:var(--ink);color:var(--room);border:0;font-size:1.02rem;font-weight:700;cursor:pointer;padding:0 24px;}
+.btn[disabled]{opacity:0.6;cursor:wait;}
+.ghost{min-height:44px;background:transparent;border:0;color:var(--link);text-decoration:underline;font-size:0.95rem;cursor:pointer;}
+.formerr{display:none;color:var(--err);font-weight:700;}
 .formerr.on{display:block;}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;}
-#done,#pay{display:none;}
-#code-f{display:none;}
-.num{font-family:var(--f-mono);font-size:3.4rem;line-height:1;color:var(--navy);margin:8px 0 4px;}
-.num-l{font-family:var(--f-mono);font-size:0.8rem;letter-spacing:1.5px;color:var(--mid);text-transform:uppercase;}
-.step{border:1.5px solid var(--navy);background:#fff;padding:20px;margin-top:24px;}
-.step h3{font-size:1.05rem;margin-bottom:8px;color:var(--navy);}
-.step p{margin-bottom:12px;max-width:60ch;}
-.alt{font-size:0.9rem;color:var(--mid);border-top:1px dashed var(--line);padding-top:12px;margin-top:16px;}
-.alt code{font-family:var(--f-mono);color:var(--ink);background:var(--paper);padding:2px 6px;}
-.qr{width:220px;max-width:100%;background:#fff;border:1.5px solid var(--navy);padding:6px;margin:4px 0 14px;}
-.qr svg{display:block;width:100%;height:auto;}
-.show{background:var(--paper);border-left:4px solid var(--orange);padding:12px 16px;margin-top:24px;font-weight:700;}
-@media (max-width:600px){
-  .row{grid-template-columns:1fr;gap:0;}
-  .sheet{padding:24px 18px;box-shadow:5px 5px 0 var(--navy);}
-  h1{font-size:1.6rem;}
-  .brand span{display:none;}
-  .fee{flex-direction:column;align-items:flex-start;gap:6px;}
-  .num{font-size:2.6rem;}
+.only-desk{display:none;}
+.feenote{padding:16px 0 24px;max-width:640px;font-size:0.8rem;}
+
+@media (min-width:560px){
+  .row{grid-template-columns:1fr 1fr;}
+  .choices{grid-template-columns:1fr 1fr;}
 }
-@media (prefers-reduced-motion:reduce){.btn:active{transform:none;}}
+/* Ordinateur : le mur à gauche (règle du mur), la pièce à droite */
+@media (min-width:900px){
+  .app{display:grid;grid-template-columns:var(--wall-width) 1fr;}
+  .wall{position:sticky;top:0;height:100vh;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:36px;padding:48px 24px 32px;}
+  .brand b{font-size:1.25rem;}
+  .steps{display:block;list-style:none;}
+  .steps li{display:flex;gap:10px;align-items:baseline;padding:9px 0;border-bottom:1px solid #ffffff14;font-size:0.72rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--wall-label);}
+  .steps li .n{color:var(--wall-label);font-weight:400;}
+  .steps li.on{color:var(--wall-ink);box-shadow:inset 3px 0 0 var(--accent);padding-left:10px;}
+  .steps li.done{color:var(--wall-ink);}
+  .langs{margin-top:auto;}
+  .asbl{display:block;font-size:0.62rem;letter-spacing:1.4px;color:var(--wall-label);text-transform:uppercase;}
+  .room{min-height:100vh;padding:36px 60px 36px 120px;}
+  .demo{margin:-36px -60px 24px -120px;}
+  .prog{display:none;}
+  .body{flex:0 0 auto;padding-top:0;gap:18px;}
+  h1{font-size:2.3rem;}
+  .bar{position:static;border-top:0;background:transparent;margin:0;padding:8px 0 0;flex-direction:row;align-items:center;gap:20px;max-width:640px;}
+  .only-desk{display:block;}
+  .qrbox{display:flex;}
+  #qr-toggle{display:none;}
+  .paygrid{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:start;}
+}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto;}}
 </style>
 </head>
 <body>
+<div class="app">
+  <aside class="wall">
+    <div class="brand"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke-width="2" id="glyph"></svg><div><b id="door-name"></b><span class="lbl" data-i18n="adhesion"></span></div></div>
+    <ol class="steps" id="steps">
+      <li data-n="1"><span class="n">01</span><span data-i18n="s1"></span></li>
+      <li data-n="2"><span class="n">02</span><span data-i18n="s2"></span></li>
+      <li data-n="3"><span class="n">03</span><span data-i18n="s4"></span></li>
+      <li data-n="4"><span class="n">04</span><span data-i18n="s3"></span></li>
+    </ol>
+    <div class="langs" role="group" aria-label="Langue / Taal / Language">
+      <button type="button" data-lang="fr" aria-pressed="true">FR</button>
+      <button type="button" data-lang="nl" aria-pressed="false">NL</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+    <p class="asbl">Syntonie ASBL · Ixelles</p>
+  </aside>
 
-<header class="top">
-  <div class="brand"><b>Syntonie asbl</b><span>OPENFAB · IXELLES</span></div>
-  <div class="langs" role="group" aria-label="Langue / Taal / Language">
-    <button type="button" data-lang="fr" aria-pressed="true">FR</button>
-    <button type="button" data-lang="nl" aria-pressed="false">NL</button>
-    <button type="button" data-lang="en" aria-pressed="false">EN</button>
-  </div>
-</header>
-<div class="demo" id="demo" data-i18n="demo"></div>
+  <main class="room">
+    <div class="demo" id="demo" data-i18n="demo"></div>
+    <div class="prog" id="prog" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
 
-<div class="wrap">
-
-  <!-- ============ FORMULAIRE ============ -->
-  <form class="sheet" id="form" novalidate>
-    <h1 data-i18n="title"></h1>
-    <p class="mission" data-i18n="mission"></p>
-
-    <section class="sec">
-      <div class="sec-h"><span class="sec-n">01</span><h2 data-i18n="s1"></h2></div>
-      <div class="f" id="code-f">
-        <label class="l" for="code" data-i18n="code"></label>
-        <input type="text" id="code" name="code" autocomplete="off" autocapitalize="off" maxlength="40" style="max-width:16rem">
-        <p class="msg" data-i18n="err_code"></p>
-        <p class="opt" data-i18n="code_hint"></p>
-      </div>
-      <div class="row">
-        <div class="f">
-          <label class="l" for="last_name" data-i18n="last_name"></label>
-          <input type="text" id="last_name" name="last_name" autocomplete="family-name" required maxlength="100">
-          <p class="msg" data-i18n="required"></p>
+    <!-- ============ FICHE : écrans 1 à 3 ============ -->
+    <form class="screen" id="form" novalidate>
+      <section class="step body" data-step="1">
+        <p class="eb" data-eb="1"></p>
+        <h1 tabindex="-1" id="door-title"></h1>
+        <p class="lead" id="door-lead"></p>
+        <div class="f" id="code-f">
+          <label class="l" for="code" data-i18n="code"></label>
+          <input type="text" id="code" name="code" autocomplete="off" autocapitalize="off" maxlength="40" style="max-width:16rem">
+          <p class="msg" data-i18n="err_code"></p>
+          <p class="opt" data-i18n="code_hint"></p>
         </div>
-        <div class="f">
-          <label class="l" for="first_name" data-i18n="first_name"></label>
-          <input type="text" id="first_name" name="first_name" autocomplete="given-name" required maxlength="100">
-          <p class="msg" data-i18n="required"></p>
-        </div>
-      </div>
-      <div class="row">
-        <div class="f">
-          <label class="l" for="email" data-i18n="email"></label>
-          <input type="email" id="email" name="email" autocomplete="email" inputmode="email" autocapitalize="off" required maxlength="200">
-          <p class="msg" data-i18n="bad_email"></p>
-        </div>
-        <div class="f">
-          <label class="l" for="phone" data-i18n="phone"></label>
-          <input type="tel" id="phone" name="phone" autocomplete="tel" required maxlength="40">
-          <p class="msg" data-i18n="required"></p>
-        </div>
-      </div>
-      <label class="check"><input type="checkbox" id="is_minor" name="is_minor" data-toggle="sub-minor"><span data-i18n="is_minor"></span></label>
-      <div class="sub" id="sub-minor">
-        <div class="f">
-          <label class="l" for="guardian_name" data-i18n="guardian_name"></label>
-          <input type="text" id="guardian_name" name="guardian_name" maxlength="200">
-          <p class="msg" data-i18n="required"></p>
-        </div>
-      </div>
-    </section>
-
-    <section class="sec">
-      <div class="sec-h"><span class="sec-n">02</span><h2 data-i18n="s2"></h2></div>
-      <p class="opt" data-i18n="s2_hint" style="margin:-8px 0 12px"></p>
-      <label class="check"><input type="checkbox" id="is_pro" data-toggle="sub-pro"><span data-i18n="is_pro"></span></label>
-      <div class="sub" id="sub-pro">
         <div class="row">
-          <div class="f">
-            <label class="l" for="pro_name" data-i18n="pro_name"></label>
-            <input type="text" id="pro_name" name="pro_name" autocomplete="organization" maxlength="200">
-          </div>
-          <div class="f">
-            <label class="l" for="vat" data-i18n="vat"></label>
-            <input type="text" id="vat" name="vat" placeholder="BE 0123.456.789" maxlength="40">
-          </div>
+          <div class="f"><label class="l" for="last_name" data-i18n="last_name"></label>
+            <input type="text" id="last_name" name="last_name" autocomplete="family-name" required maxlength="100">
+            <p class="msg" data-i18n="required"></p></div>
+          <div class="f"><label class="l" for="first_name" data-i18n="first_name"></label>
+            <input type="text" id="first_name" name="first_name" autocomplete="given-name" required maxlength="100">
+            <p class="msg" data-i18n="required"></p></div>
         </div>
-      </div>
-      <label class="check"><input type="checkbox" id="is_smart" data-toggle="sub-smart"><span data-i18n="is_smart"></span></label>
-      <div class="sub" id="sub-smart">
-        <div class="f">
-          <label class="l" for="smart" data-i18n="smart"></label>
-          <input type="text" id="smart" name="smart" maxlength="200">
+        <div class="row">
+          <div class="f"><label class="l" for="email" data-i18n="email"></label>
+            <input type="email" id="email" name="email" autocomplete="email" inputmode="email" autocapitalize="off" required maxlength="200">
+            <p class="msg" data-i18n="bad_email"></p></div>
+          <div class="f"><label class="l" for="phone" data-i18n="phone"></label>
+            <input type="tel" id="phone" name="phone" autocomplete="tel" required maxlength="40">
+            <p class="msg" data-i18n="required"></p></div>
         </div>
-      </div>
-      <fieldset class="f interests" style="margin-top:14px">
-        <legend class="l"><span data-i18n="interests"></span> <span class="opt" data-i18n="optional"></span></legend>
-        <div class="choices">
-          <label class="check"><input type="checkbox" name="interests" value="print3d"><span data-i18n="i_print3d"></span></label>
-          <label class="check"><input type="checkbox" name="interests" value="laser_cnc"><span data-i18n="i_laser_cnc"></span></label>
-          <label class="check"><input type="checkbox" name="interests" value="electronics"><span data-i18n="i_electronics"></span></label>
-          <label class="check"><input type="checkbox" name="interests" value="code"><span data-i18n="i_code"></span></label>
-          <label class="check"><input type="checkbox" name="interests" value="repair"><span data-i18n="i_repair"></span></label>
-          <label class="check"><input type="checkbox" name="interests" value="other" id="i_other" data-toggle="sub-other"><span data-i18n="i_other"></span></label>
-        </div>
-        <div class="sub" id="sub-other">
-          <div class="f">
-            <label class="l" for="interests_other" data-i18n="i_other_what"></label>
-            <input type="text" id="interests_other" name="interests_other" maxlength="200" data-i18n-ph="i_other_ph">
+        <div>
+          <label class="check"><input type="checkbox" id="is_minor" name="is_minor" data-toggle="sub-minor"><span data-i18n="is_minor"></span></label>
+          <div class="sub" id="sub-minor">
+            <div class="f"><label class="l" for="guardian_name" data-i18n="guardian_name"></label>
+              <input type="text" id="guardian_name" name="guardian_name" maxlength="200">
+              <p class="msg" data-i18n="required"></p></div>
           </div>
         </div>
-      </fieldset>
-    </section>
+      </section>
 
-    <section class="sec">
-      <div class="sec-h"><span class="sec-n">03</span><h2 data-i18n="s3"></h2></div>
-      <div class="fee">
-        <div class="fee-n"><span class="fee-amount"></span> €</div>
-        <p data-i18n="fee"></p>
-      </div>
-    </section>
-
-    <section class="sec">
-      <div class="sec-h"><span class="sec-n">04</span><h2 data-i18n="s4"></h2></div>
-      <p style="margin-bottom:14px" data-i18n="terms_intro"></p>
-      <ol class="terms">
-        <li data-i18n="t1"></li>
-        <li data-i18n="t2"></li>
-        <li data-i18n="t3"></li>
-        <li data-i18n="t4"></li>
-      </ol>
-      <p class="rules" id="rules"><a id="rules-link" target="_blank" rel="noopener" data-i18n="rules"></a></p>
-      <div class="agree">
-        <label class="check"><input type="checkbox" id="accepted" name="accepted" required><span data-i18n="accept"></span></label>
-        <p class="msg" id="accepted-msg" data-i18n="must_accept"></p>
-        <div id="guardian-agree" style="display:none">
-          <label class="check"><input type="checkbox" id="guardian_accepted" name="guardian_accepted"><span data-i18n="accept_guardian"></span></label>
-          <p class="msg" id="guardian-msg" data-i18n="must_accept"></p>
+      <section class="step body" data-step="2" hidden>
+        <p class="eb" data-eb="2"></p>
+        <h1 tabindex="-1" data-i18n="h_2"></h1>
+        <p class="hint" data-i18n="s2_hint"></p>
+        <div>
+          <label class="check"><input type="checkbox" id="is_pro" data-toggle="sub-pro"><span data-i18n="is_pro"></span></label>
+          <div class="sub" id="sub-pro">
+            <div class="row">
+              <div class="f"><label class="l" for="pro_name" data-i18n="pro_name"></label>
+                <input type="text" id="pro_name" name="pro_name" autocomplete="organization" maxlength="200"></div>
+              <div class="f"><label class="l" for="vat" data-i18n="vat"></label>
+                <input type="text" id="vat" name="vat" placeholder="BE 0123.456.789" maxlength="40"></div>
+            </div>
+          </div>
+          <label class="check"><input type="checkbox" id="is_smart" data-toggle="sub-smart"><span data-i18n="is_smart"></span></label>
+          <div class="sub" id="sub-smart">
+            <div class="f"><label class="l" for="smart" data-i18n="smart"></label>
+              <input type="text" id="smart" name="smart" maxlength="200"></div>
+          </div>
         </div>
+        <fieldset class="f" id="interests-f">
+          <legend class="l"><span data-i18n="interests"></span> <span class="opt" data-i18n="optional"></span></legend>
+          <div class="choices">
+            <label class="check"><input type="checkbox" name="interests" value="print3d"><span data-i18n="i_print3d"></span></label>
+            <label class="check"><input type="checkbox" name="interests" value="laser_cnc"><span data-i18n="i_laser_cnc"></span></label>
+            <label class="check"><input type="checkbox" name="interests" value="electronics"><span data-i18n="i_electronics"></span></label>
+            <label class="check"><input type="checkbox" name="interests" value="code"><span data-i18n="i_code"></span></label>
+            <label class="check"><input type="checkbox" name="interests" value="repair"><span data-i18n="i_repair"></span></label>
+            <label class="check"><input type="checkbox" name="interests" value="other" id="i_other" data-toggle="sub-other"><span data-i18n="i_other"></span></label>
+          </div>
+          <div class="sub" id="sub-other">
+            <div class="f"><label class="l" for="interests_other" data-i18n="i_other_what"></label>
+              <input type="text" id="interests_other" name="interests_other" maxlength="200" data-i18n-ph="i_other_ph"></div>
+          </div>
+        </fieldset>
+      </section>
+
+      <section class="step body" data-step="3" hidden>
+        <p class="eb" data-eb="3"></p>
+        <h1 tabindex="-1" id="door-h3"></h1>
+        <p class="hint" data-i18n="terms_intro"></p>
+        <div class="terms">
+          <details><summary><span class="n">1</span><span data-i18n="c1"></span><span class="r" data-i18n="read"></span></summary><p data-i18n="t1"></p></details>
+          <details><summary><span class="n">2</span><span data-i18n="c2"></span><span class="r" data-i18n="read"></span></summary><p data-i18n="t2"></p></details>
+          <details><summary><span class="n">3</span><span data-i18n="c3"></span><span class="r" data-i18n="read"></span></summary><p data-i18n="t3"></p></details>
+          <details><summary><span class="n">4</span><span data-i18n="c4"></span><span class="r" data-i18n="read"></span></summary><p data-i18n="t4"></p></details>
+        </div>
+        <p class="rules" id="rules"><a id="rules-link" target="_blank" rel="noopener" data-i18n="rules"></a></p>
+        <div class="agree">
+          <label class="check"><input type="checkbox" id="accepted" name="accepted" required><span data-i18n="accept"></span></label>
+          <p class="msg" id="accepted-msg" data-i18n="must_accept"></p>
+          <div id="guardian-agree" style="display:none">
+            <label class="check"><input type="checkbox" id="guardian_accepted" name="guardian_accepted"><span data-i18n="accept_guardian"></span></label>
+            <p class="msg" id="guardian-msg" data-i18n="must_accept"></p>
+          </div>
+        </div>
+        <p class="meta"><span data-i18n="done_at"></span> <span id="today"></span> · <span data-i18n="version"></span> <span class="terms-version"></span></p>
+      </section>
+
+      <div class="hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+
+      <div class="bar">
+        <p class="formerr" id="formerr" role="alert"></p>
+        <button class="btn" type="submit" id="submit"></button>
+        <button class="ghost" type="button" id="prev" data-i18n="prev" hidden></button>
       </div>
-      <p class="meta"><span data-i18n="done_at"></span> <span id="today"></span> · <span data-i18n="version"></span> <span class="terms-version"></span></p>
-    </section>
+    </form>
 
-    <div class="hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
-
-    <p class="formerr" id="formerr" role="alert"></p>
-    <div class="actions">
-      <button class="btn" type="submit" id="submit" data-i18n="submit"></button>
+    <!-- ============ ÉCRAN 4 : COTISATION (la fiche n'est pas encore envoyée) ============ -->
+    <div class="screen" id="pay" hidden>
+      <div class="body">
+        <p class="eb" data-eb="4"></p>
+        <h1 tabindex="-1" id="fee-title"></h1>
+        <p class="hint" data-i18n="pay_intro"></p>
+        <div class="paygrid">
+          <div class="qrbox" id="qrbox">
+            <div class="qr" id="qr" role="img" aria-label="QR SEPA"></div>
+            <p class="hint" data-i18n="pay_qr" style="max-width:220px"></p>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:10px;min-width:0">
+            <p class="hint" data-i18n="pay_fields"></p>
+            <div class="card">
+              <div class="line"><div><span class="k" data-i18n="payee"></span><span class="v" id="v-payee"></span></div><button type="button" class="cp" data-copy="v-payee" data-i18n="copy"></button></div>
+              <div class="line"><div><span class="k">IBAN</span><span class="v iban" id="v-iban"></span></div><button type="button" class="cp" data-copy="v-iban" data-i18n="copy"></button></div>
+              <div class="line"><div><span class="k" data-i18n="amount"></span><span class="v"><span class="fee-amount"></span>,00 €</span></div></div>
+              <div class="line"><div><span class="k" data-i18n="comm"></span><span class="v" id="ok-comm"></span></div><button type="button" class="cp" data-copy="ok-comm" data-i18n="copy"></button></div>
+            </div>
+            <button type="button" class="ghost" id="qr-toggle" data-i18n="pay_other" style="align-self:flex-start"></button>
+          </div>
+        </div>
+        <p class="legal" id="door-legal"></p>
+      </div>
+      <div class="bar">
+        <p class="formerr" id="payerr" role="alert"></p>
+        <button class="btn" type="button" data-pay="transfer" data-i18n="paid_transfer"></button>
+        <button class="ghost" type="button" id="back" data-i18n="back"></button>
+      </div>
+      <p class="hint feenote" data-i18n="fee"></p>
     </div>
-  </form>
 
-  <!-- ============ PAIEMENT (avant l'envoi) ============ -->
-  <div class="sheet" id="pay" tabindex="-1">
-    <h1><span data-i18n="pay_title"></span> — <span class="fee-amount"></span> €</h1>
-    <p data-i18n="pay_intro"></p>
-
-    <div class="step">
-      <p data-i18n="pay_qr"></p>
-      <div class="qr" id="qr" role="img" aria-label="QR SEPA"></div>
-      <p class="alt"><span data-i18n="pay_alt"></span> <code class="iban"></code><br><span data-i18n="pay_comm"></span> <code id="ok-comm"></code></p>
+    <!-- ============ ENVOYÉ ============ -->
+    <div class="screen" id="done" hidden>
+      <div class="body">
+        <p class="eb" data-i18n="sent_eb"></p>
+        <h1 tabindex="-1" data-i18n="ok_title"></h1>
+        <p class="lead" id="ok-name"></p>
+        <p data-i18n="no_note"></p>
+        <p class="show" data-i18n="show"></p>
+      </div>
+      <div class="bar">
+        <button class="ghost" type="button" id="again" data-i18n="again" style="align-self:flex-start"></button>
+      </div>
     </div>
-
-    <p class="formerr" id="payerr" role="alert"></p>
-    <div class="actions">
-      <button class="btn" type="button" data-pay="transfer" data-i18n="paid_transfer"></button>
-    </div>
-    <div class="actions" style="margin-top:16px">
-      <button class="btn ghost" type="button" id="back" data-i18n="back"></button>
-    </div>
-  </div>
-
-  <!-- ============ CONFIRMATION ============ -->
-  <div class="sheet" id="done" tabindex="-1">
-    <h1 data-i18n="ok_title"></h1>
-    <p><span id="ok-name"></span></p>
-    <p style="margin-top:10px" data-i18n="no_note"></p>
-    <p class="show" data-i18n="show"></p>
-    <div class="actions">
-      <button class="btn ghost" type="button" id="again" data-i18n="again"></button>
-    </div>
-  </div>
-
+  </main>
 </div>
 
-<script src="qrcode.js"></script>
+<script src="/qrcode.js"></script>
 <script>
 /* ------------------------------------------------------------------
    CONFIGURATION
@@ -293,20 +317,55 @@ ol.terms li::before{content:counter(t);position:absolute;left:0;top:0;width:26px
                    si les clauses changent.
    PAYEE         : titulaire du compte, tel que la banque le connaît (les
                    banques comparent ce nom à l'IBAN).
+   DOOR          : porte d'entrée, rempli par le service selon le chemin
+                   (/ et /openfab/ : OpenFab ; /syntonie/ : Syntonie).
    TEST_MODE     : rempli par le service (variable TEST_MODE).
    ------------------------------------------------------------------ */
 const CONFIG = {
-  CHECK_URL: "api/verifier",
-  API_URL: "api/inscriptions",
+  CHECK_URL: "/api/verifier",
+  API_URL: "/api/inscriptions",
   RULES_URL: "",
   TERMS_VERSION: "2026-01",
   FEE: 25,
   IBAN: "BE81 7360 7399 7324",
   PAYEE: "Syntonie ASBL",
   PLACE: "Ixelles",
+  DOOR: "__DOOR__",
   TEST_MODE: "__TEST_MODE__" === "1",
   NEED_CODE: "__NEED_CODE__" === "1"
 };
+
+/* Portes d'entrée : l'adhésion est toujours enregistrée par Syntonie ASBL
+   (même compte, même fiche, même équipe). La porte ne change que
+   l'habillage et les textes. Ajouter une porte = une entrée ici et une
+   dans DOORS côté serveur (app.py). */
+const DOORS = {
+  openfab: {
+    glyph: '<path d="M3 9h18v11H3zM8 9V5h8v4M3 14h18"/>', interests: true,
+    fr: { name: "OpenFab", title: "Devenir membre de l'OpenFab", lead: "Le makerspace d'Ixelles. Quatre écrans, cinq minutes.",
+          h3: "Les règles de l'atelier", fee_title: "La cotisation OpenFab, {fee} €",
+          legal: "Votre adhésion est enregistrée par Syntonie ASBL, l'association qui porte l'OpenFab. Le virement va sur son compte." },
+    nl: { name: "OpenFab", title: "Lid worden van OpenFab", lead: "De makerspace van Elsene. Vier schermen, vijf minuten.",
+          h3: "De regels van de werkplaats", fee_title: "Het lidgeld van OpenFab, {fee} €",
+          legal: "Je lidmaatschap wordt geregistreerd door Syntonie vzw, de vereniging achter OpenFab. De overschrijving gaat naar haar rekening." },
+    en: { name: "OpenFab", title: "Become an OpenFab member", lead: "The Ixelles makerspace. Four screens, five minutes.",
+          h3: "The workshop rules", fee_title: "The OpenFab membership fee, {fee} €",
+          legal: "Your membership is registered by Syntonie ASBL, the association behind OpenFab. The transfer goes to its account." }
+  },
+  syntonie: {
+    glyph: '<path d="M5 4v16M12 4v16M19 4v16M2 21h20"/>', interests: false,
+    fr: { name: "Syntonie", title: "Devenir membre de Syntonie", lead: null,
+          h3: "Les règles de l'association", fee_title: "La cotisation Syntonie, {fee} €",
+          legal: "Votre adhésion est enregistrée par Syntonie ASBL." },
+    nl: { name: "Syntonie", title: "Lid worden van Syntonie", lead: null,
+          h3: "De regels van de vereniging", fee_title: "Het lidgeld van Syntonie, {fee} €",
+          legal: "Je lidmaatschap wordt geregistreerd door Syntonie vzw." },
+    en: { name: "Syntonie", title: "Become a Syntonie member", lead: null,
+          h3: "The association's rules", fee_title: "The Syntonie membership fee, {fee} €",
+          legal: "Your membership is registered by Syntonie ASBL." }
+  }
+};
+const DOOR = DOORS[CONFIG.DOOR] ? CONFIG.DOOR : "openfab";
 
 const I18N = {
   fr: {
@@ -455,23 +514,89 @@ const I18N = {
   }
 };
 
+
+Object.assign(I18N.fr, {
+  adhesion: "Adhésion", h_2: "Ce qui vous amène", next: "Continuer", prev: "Retour",
+  c1: "Règlement intérieur et sécurité", c2: "Décharge de responsabilité", c3: "Assurance responsabilité civile", c4: "Vos données",
+  read: "LIRE", payee: "Bénéficiaire", amount: "Montant", comm: "Communication", copy: "Copier", copied: "Copié",
+  pay_fields: "Copiez chaque champ dans l'application de votre banque.", pay_other: "Payer depuis un autre appareil (QR)",
+  sent_eb: "C'est envoyé"
+});
+Object.assign(I18N.nl, {
+  adhesion: "Lidmaatschap", h_2: "Wat brengt je hier", next: "Verder", prev: "Terug",
+  c1: "Huishoudelijk reglement en veiligheid", c2: "Ontslag van aansprakelijkheid", c3: "Verzekering burgerlijke aansprakelijkheid", c4: "Je gegevens",
+  read: "LEZEN", payee: "Begunstigde", amount: "Bedrag", comm: "Mededeling", copy: "Kopiëren", copied: "Gekopieerd",
+  pay_fields: "Kopieer elk veld in je bankapp.", pay_other: "Betalen met een ander toestel (QR)",
+  sent_eb: "Verzonden"
+});
+Object.assign(I18N.en, {
+  adhesion: "Membership", h_2: "What brings you here", next: "Continue", prev: "Back",
+  c1: "Internal regulations and safety", c2: "Release of liability", c3: "Civil liability insurance", c4: "Your data",
+  read: "READ", payee: "Beneficiary", amount: "Amount", comm: "Reference", copy: "Copy", copied: "Copied",
+  pay_fields: "Copy each field into your banking app.", pay_other: "Pay from another device (QR)",
+  sent_eb: "Sent"
+});
+
 const $ = (id) => document.getElementById(id);
 const form = $("form");
+const STEPS = 3;     // écrans de la fiche ; l'écran 4 est la cotisation
+let step = 1;
 let lang = "fr";
 let last = null;    // personne en cours d'inscription (nom, année)
 let pending = null; // fiche vérifiée, pas encore envoyée
 
 function t(key){ return I18N[lang][key] || I18N.fr[key] || key; }
+function d(key){ const x = DOORS[DOOR][lang] || DOORS[DOOR].fr; return x[key]; }
+function stepLabel(n){ return t(["s1", "s2", "s4", "s3"][n - 1]); }
 
 function setLang(l){
   lang = I18N[l] ? l : "fr";
   document.documentElement.lang = lang;
   document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t(el.dataset.i18n); });
   document.querySelectorAll("[data-i18n-ph]").forEach(el => { el.placeholder = t(el.dataset.i18nPh); });
+  document.querySelectorAll("[data-eb]").forEach(el => { el.textContent = el.dataset.eb + " / 4 · " + stepLabel(+el.dataset.eb); });
   document.querySelectorAll(".langs button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
-  document.title = t("title") + " — Syntonie asbl";
+  $("door-name").textContent = d("name");
+  $("door-title").textContent = d("title");
+  $("door-lead").textContent = d("lead") || t("mission");
+  $("door-h3").textContent = d("h3");
+  $("fee-title").textContent = d("fee_title").replace("{fee}", CONFIG.FEE);
+  $("door-legal").textContent = d("legal");
+  document.title = d("title") + " — Syntonie ASBL";
   $("today").textContent = CONFIG.PLACE + ", " + new Date().toLocaleDateString(lang + "-BE");
+  setButton();
   if (last) { renderPay(); renderDone(); }
+}
+
+function setButton(){ $("submit").textContent = step < STEPS ? t("next") : t("submit"); }
+
+function progress(n){
+  document.querySelectorAll("#prog span").forEach((s, i) => s.classList.toggle("on", i < n));
+  document.querySelectorAll("#steps li").forEach(li => {
+    const k = +li.dataset.n;
+    li.classList.toggle("on", k === n);
+    li.classList.toggle("done", k < n);
+    if (k === n) li.setAttribute("aria-current", "step"); else li.removeAttribute("aria-current");
+  });
+}
+
+function show(id){
+  ["form", "pay", "done"].forEach(x => { $(x).hidden = x !== id; });
+  if (id === "pay") progress(4);
+  if (id === "done") progress(5);
+  if (id === "form") progress(step);
+  window.scrollTo(0, 0);
+  const h = $(id).querySelector(id === "form" ? '.step:not([hidden]) h1' : "h1");
+  if (h) h.focus({ preventScroll: true });
+}
+
+function go(n){
+  step = n;
+  form.querySelectorAll(".step").forEach(s => { s.hidden = +s.dataset.step !== n; });
+  $("prev").hidden = n === 1;
+  $("formerr").classList.remove("on");
+  setButton();
+  show("form");
 }
 
 function toggleSub(box){
@@ -491,22 +616,27 @@ function mark(input, ok){
   return ok;
 }
 
-function validate(){
+// Vérifie l'écran n ; renvoie le premier champ à corriger.
+function validate(n){
   let first = null;
   const check = (input, ok) => { if (!mark(input, ok) && !first) first = input; };
   const v = (id) => $(id).value.trim();
-  check($("last_name"), v("last_name") !== "");
-  check($("first_name"), v("first_name") !== "");
-  check($("email"), /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v("email")));
-  check($("phone"), v("phone") !== "");
-  if ($("is_minor").checked) check($("guardian_name"), v("guardian_name") !== "");
-  const acc = $("accepted").checked;
-  $("accepted-msg").classList.toggle("on", !acc);
-  if (!acc && !first) first = $("accepted");
-  if ($("is_minor").checked) {
-    const g = $("guardian_accepted").checked;
-    $("guardian-msg").classList.toggle("on", !g);
-    if (!g && !first) first = $("guardian_accepted");
+  if (n === 1) {
+    check($("last_name"), v("last_name") !== "");
+    check($("first_name"), v("first_name") !== "");
+    check($("email"), /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v("email")));
+    check($("phone"), v("phone") !== "");
+    if ($("is_minor").checked) check($("guardian_name"), v("guardian_name") !== "");
+  }
+  if (n === 3) {
+    const acc = $("accepted").checked;
+    $("accepted-msg").classList.toggle("on", !acc);
+    if (!acc && !first) first = $("accepted");
+    if ($("is_minor").checked) {
+      const g = $("guardian_accepted").checked;
+      $("guardian-msg").classList.toggle("on", !g);
+      if (!g && !first) first = $("guardian_accepted");
+    }
   }
   return first;
 }
@@ -514,13 +644,13 @@ function validate(){
 function payload(){
   const v = (id) => $(id).value.trim();
   return {
-    lang,
+    lang, door: DOOR,
     last_name: v("last_name"), first_name: v("first_name"),
     email: v("email").toLowerCase(), phone: v("phone"),
     is_minor: $("is_minor").checked, guardian_name: v("guardian_name"),
     pro_name: v("pro_name"), vat: v("vat"), smart: v("smart"),
-    interests: Array.from(form.querySelectorAll('input[name="interests"]:checked'), i => i.value),
-    interests_other: $("i_other").checked ? v("interests_other") : "", code: linkCode || v("code"),
+    interests: DOORS[DOOR].interests ? Array.from(form.querySelectorAll('input[name="interests"]:checked'), i => i.value) : [],
+    interests_other: DOORS[DOOR].interests && $("i_other").checked ? v("interests_other") : "", code: linkCode || v("code"),
     accepted: $("accepted").checked, guardian_accepted: $("guardian_accepted").checked,
     terms_version: CONFIG.TERMS_VERSION, place: CONFIG.PLACE,
     website: form.elements.website.value
@@ -557,23 +687,19 @@ function renderDone(){
   $("ok-name").textContent = t("welcome") + " " + last.first_name + " " + last.last_name + ".";
 }
 
-function show(id){
-  ["form", "pay", "done"].forEach(x => { $(x).style.display = x === id ? "block" : "none"; });
-  window.scrollTo(0, 0);
-  if (id !== "form") $(id).focus();
-}
-
-// Étape 1 : la fiche est vérifiée, rien n'est encore envoyé à l'équipe.
+// Écrans 1 à 3 : on avance écran par écran ; au dernier, la fiche est vérifiée
+// par le serveur, mais rien n'est encore envoyé à l'équipe.
 form.addEventListener("submit", async (e) => {
   e.preventDefault();
   const err = $("formerr");
   err.classList.remove("on");
-  const bad = validate();
+  const bad = validate(step);
   if (bad) {
     err.textContent = t("err_fields"); err.classList.add("on");
     bad.focus(); bad.scrollIntoView({ block: "center" });
     return;
   }
+  if (step < STEPS) return go(step + 1);
   const btn = $("submit");
   btn.disabled = true; btn.textContent = t("sending");
   const data = payload();
@@ -585,14 +711,20 @@ form.addEventListener("submit", async (e) => {
     $("payerr").classList.remove("on");
     show("pay");
   } catch (ex) {
-    err.textContent = t(ex.status === 403 ? "err_code" : "err_net"); err.classList.add("on");
-    if (ex.status === 403) { linkCode = ""; $("code-f").style.display = "block"; mark($("code"), false); $("code").focus(); }
+    if (ex.status === 403) {
+      linkCode = ""; go(1);
+      $("code-f").style.display = "flex"; mark($("code"), false); $("code").focus();
+      err.textContent = t("err_code"); err.classList.add("on");
+    } else {
+      err.textContent = t("err_net"); err.classList.add("on");
+    }
   } finally {
-    btn.disabled = false; btn.textContent = t("submit");
+    btn.disabled = false; setButton();
   }
 });
+$("prev").addEventListener("click", () => go(Math.max(1, step - 1)));
 
-// Étape 2 : la fiche part quand la personne déclare son paiement.
+// Écran 4 : la fiche part quand la personne déclare son paiement.
 const payBtns = document.querySelectorAll("[data-pay]");
 payBtns.forEach(b => b.addEventListener("click", async () => {
   const err = $("payerr");
@@ -608,7 +740,20 @@ payBtns.forEach(b => b.addEventListener("click", async () => {
     payBtns.forEach(x => { x.disabled = false; });
   }
 }));
-$("back").addEventListener("click", () => show("form"));
+$("back").addEventListener("click", () => go(STEPS));
+
+// Sur téléphone, le QR ne peut pas se scanner lui-même : les champs à copier
+// d'abord, le QR pour un autre appareil sur demande.
+$("qr-toggle").addEventListener("click", () => {
+  const on = $("qrbox").classList.toggle("on");
+  $("qr-toggle").setAttribute("aria-expanded", String(on));
+});
+document.querySelectorAll("[data-copy]").forEach(b => b.addEventListener("click", async () => {
+  const el = $(b.dataset.copy);
+  const done = () => { b.textContent = t("copied"); b.classList.add("ok"); setTimeout(() => { b.textContent = t("copy"); b.classList.remove("ok"); }, 1600); };
+  try { await navigator.clipboard.writeText(el.textContent.trim()); done(); }
+  catch (_) { const r = document.createRange(); r.selectNodeContents(el); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+}));
 
 $("again").addEventListener("click", () => {
   last = null;
@@ -617,7 +762,7 @@ $("again").addEventListener("click", () => {
   document.querySelectorAll("[aria-invalid]").forEach(i => mark(i, true));
   document.querySelectorAll(".msg.on").forEach(m => m.classList.remove("on"));
   pending = null;
-  show("form");
+  go(1);
   (CONFIG.NEED_CODE && !linkCode ? $("code") : $("last_name")).focus();
 });
 
@@ -626,24 +771,27 @@ document.querySelectorAll(".langs button").forEach(b => b.addEventListener("clic
 form.querySelectorAll("input[required], #guardian_name, #code").forEach(i => i.addEventListener("input", () => {
   if (i.getAttribute("aria-invalid") === "true") mark(i, true);
 }));
-
 [["accepted", "accepted-msg"], ["guardian_accepted", "guardian-msg"]].forEach(([box, msg]) => {
   $(box).addEventListener("change", () => { if ($(box).checked) $(msg).classList.remove("on"); });
 });
 form.addEventListener("input", () => $("formerr").classList.remove("on"));
 
 // Initialisation
+$("glyph").innerHTML = DOORS[DOOR].glyph;
+if (!DOORS[DOOR].interests) $("interests-f").style.display = "none";
 document.querySelectorAll(".fee-amount").forEach(el => { el.textContent = CONFIG.FEE; });
 document.querySelectorAll(".iban").forEach(el => { el.textContent = CONFIG.IBAN; });
+$("v-payee").textContent = CONFIG.PAYEE;
 document.querySelectorAll(".terms-version").forEach(el => { el.textContent = CONFIG.TERMS_VERSION; });
 if (CONFIG.TEST_MODE) $("demo").style.display = "block";
 // Code d'accueil apporté par le QR de la farde : members.syntonie.be/#c=<code>.
 // Le fragment (#…) ne part jamais au serveur, donc pas dans les journaux.
 let linkCode = new URLSearchParams(location.hash.slice(1)).get("c") || "";
-if (CONFIG.NEED_CODE && !linkCode) $("code-f").style.display = "block";
+if (CONFIG.NEED_CODE && !linkCode) $("code-f").style.display = "flex";
 if (CONFIG.RULES_URL) { $("rules").style.display = "block"; $("rules-link").href = CONFIG.RULES_URL; }
 const urlLang = new URLSearchParams(location.search).get("lang");
 setLang(urlLang || "fr");  // français par défaut ; NL et EN par les boutons ou ?lang=
+progress(1);
 </script>
 </body>
 </html>

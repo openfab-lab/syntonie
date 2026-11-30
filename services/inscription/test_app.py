@@ -129,6 +129,33 @@ class Flow(unittest.TestCase):
         self.assertIsNone(err)
         self.assertEqual(f["interests_other"], "textile, vitrail")
 
+    def test_doors(self):
+        for path, theme in (("/", "openfab-light"), ("/openfab/", "openfab-light"), ("/syntonie/", "syntonie-light")):
+            with urllib.request.urlopen(BASE + path) as res:
+                body = res.read().decode()
+            self.assertIn('data-theme="%s"' % theme, body)
+            self.assertNotIn("__DOOR__", body)
+        with urllib.request.urlopen(BASE + "/fonts/spectral-700.woff2") as res:
+            self.assertEqual(res.headers["Content-Type"], "font/woff2")
+        with urllib.request.urlopen(BASE + "/trame.css") as res:
+            self.assertIn("--motif", res.read().decode())
+
+    def test_syntonie_door_mail_and_welcome(self):
+        SENT.clear()
+        code, _ = post("/api/inscriptions", dict(FICHE, lang="fr", door="syntonie", payment="transfer"))
+        self.assertEqual(code, 201)
+        team = SENT.pop()
+        self.assertIn("Porte d'entrée : Syntonie", team["text"])
+        self.assertIn("Communication du virement : Cotisation", team["text"])
+        token = [l for l in team["text"].splitlines() if "/confirmer#" in l][0].split("#", 1)[1]
+        self.assertEqual(post("/api/confirmer", {"token": token})[0], 201)
+        self.assertEqual(SENT.pop()["subject"], "[TEST] Bienvenue à Syntonie")
+
+    def test_unknown_door_is_openfab(self):
+        f, _ = app.clean(dict(FICHE, door="../etc", payment="transfer"), True)
+        self.assertEqual(f["door"], "openfab")
+        self.assertTrue(app.welcome_mail(dict(f, year=2026), "")[0].endswith("Welkom bij OpenFab"))
+
     def test_poster_page_served(self):
         with urllib.request.urlopen(BASE + "/affiche") as res:
             body = res.read().decode()
